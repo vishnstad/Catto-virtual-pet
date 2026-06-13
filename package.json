@@ -1,0 +1,45 @@
+{
+  "name": "catto",
+  "version": "1.0.2",
+  "description": "A cute desktop companion pixel cat.",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "dist": "electron-builder --win --x64"
+  },
+  "keywords": [
+    "desktop-pet",
+    "pomodoro",
+    "ambient-assistant",
+    "electron"
+  ],
+  "author": "Antigravity Pair",
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^30.0.0",
+    "electron-builder": "^24.13.3"
+  },
+  "dependencies": {
+    "node-global-key-listener": "^0.1.1"
+  },
+  "build": {
+    "appId": "com.antigravity.catto",
+    "productName": "Catto",
+    "win": {
+      "target": [
+        "portable"
+      ],
+      "icon": "catto_logo.png"
+    },
+    "mac": {
+      "target": [
+        "zip"
+      ],
+      "icon": "catto_logo.png"
+    },
+    "directories": {
+      "output": "dist"
+    },
+    "asar": true
+  }
+}

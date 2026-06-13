@@ -1,0 +1,1135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Catto</title>
+  <link rel="stylesheet" href="index.css">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <!-- Main application wrapper -->
+  <div id="cat-app" class="skin-orange state-idle dir-right">
+    
+    <!-- Speech bubble for reminders, alarms, notes, and AI state -->
+    <div id="speech-bubble" class="hidden">
+      <div class="bubble-header">
+        <span id="bubble-title">Catto</span>
+        <button id="bubble-close-btn">&times;</button>
+      </div>
+      <div id="bubble-text">Time to stretch! 🐾</div>
+      <!-- Optional action button inside the bubble (e.g. for notifications/approval) -->
+      <div id="bubble-action-container" class="hidden">
+        <button id="bubble-action-btn">Open Control Center</button>
+      </div>
+    </div>
+
+    <!-- Pinned Sticky Note container (always visible if pinned) -->
+    <div id="pinned-note" class="hidden">
+      <div class="note-pin-icon">📌</div>
+      <div id="pinned-note-text">Focus session active!</div>
+    </div>
+
+    <!-- Interactive Cat Character -->
+    <div id="cat-container">
+      <!-- Cozy Name Tag bounded near the collar -->
+      <div id="name-tag">🐾 <span>Catto</span> 🐾</div>
+      <svg id="cat-svg" viewBox="0 0 32 32" shape-rendering="crispEdges">
+        <!-- Floor Drop Shadow -->
+        <ellipse class="c-shadow" cx="16" cy="31" rx="9" ry="1" fill="rgba(0, 0, 0, 0.15)" />
+
+        <!-- SWINGING BODY GROUP (head stays fixed under cursor, body swings underneath) -->
+        <g id="swing-body">
+          <!-- CAPTAIN AMERICA SHIELD (Visible for Captain America skin) -->
+          <g class="acc-captain-shield">
+            <!-- Outline -->
+            <rect x="6" y="18" width="3" height="1" fill="var(--cat-outline)" />
+            <rect x="5" y="19" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="9" y="19" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="4" y="20" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="10" y="20" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="3" y="21" width="1" height="3" fill="var(--cat-outline)" />
+            <rect x="11" y="21" width="1" height="3" fill="var(--cat-outline)" />
+            <rect x="4" y="24" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="10" y="24" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="5" y="25" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="9" y="25" width="1" height="1" fill="var(--cat-outline)" />
+            <rect x="6" y="26" width="3" height="1" fill="var(--cat-outline)" />
+            <!-- Red Ring -->
+            <rect x="6" y="19" width="3" height="1" fill="#c62828" />
+            <rect x="5" y="20" width="1" height="1" fill="#c62828" />
+            <rect x="9" y="20" width="1" height="1" fill="#c62828" />
+            <rect x="4" y="21" width="1" height="3" fill="#c62828" />
+            <rect x="10" y="21" width="1" height="3" fill="#c62828" />
+            <rect x="5" y="24" width="1" height="1" fill="#c62828" />
+            <rect x="9" y="24" width="1" height="1" fill="#c62828" />
+            <rect x="6" y="25" width="3" height="1" fill="#c62828" />
+            <!-- White/Silver Ring -->
+            <rect x="6" y="20" width="3" height="1" fill="#ffffff" />
+            <rect x="5" y="21" width="1" height="3" fill="#ffffff" />
+            <rect x="9" y="21" width="1" height="3" fill="#ffffff" />
+            <rect x="6" y="24" width="3" height="1" fill="#ffffff" />
+            <!-- Blue Center & Star -->
+            <rect x="6" y="21" width="3" height="3" fill="#1565c0" />
+            <rect x="7" y="22" width="1" height="1" fill="#ffffff" />
+          </g>
+
+          <!-- THOR CAPE & MJOLNIR (Visible for Thor skin) -->
+          <g class="acc-thor-cape">
+            <!-- Red Cape (Left side of body) -->
+            <rect fill="var(--cat-outline)" x="6" y="19" width="3" height="10" />
+            <rect fill="#d32f2f" x="7" y="20" width="2" height="8" />
+            <!-- Red Cape (Right side of body) -->
+            <rect fill="var(--cat-outline)" x="21" y="20" width="3" height="9" />
+            <rect fill="#d32f2f" x="21" y="21" width="2" height="7" />
+            
+            <!-- Mjolnir Hammer (Sticking out behind right shoulder) -->
+            <!-- Handle -->
+            <rect fill="var(--cat-outline)" x="24" y="15" width="2" height="4" />
+            <rect fill="#8d6e63" x="24" y="16" width="1" height="3" />
+            <!-- Hammer head -->
+            <rect fill="var(--cat-outline)" x="22" y="11" width="4" height="4" />
+            <rect fill="#b0bec5" x="23" y="12" width="2" height="2" />
+          </g>
+
+          <!-- OMNI-MAN CAPE (Visible for Omni-Man skin) -->
+          <g class="acc-omniman-cape">
+            <!-- Outer Cape Silhouette -->
+            <rect fill="var(--cat-outline)" x="6" y="19" width="3" height="10" />
+            <rect fill="#d32f2f" x="7" y="20" width="2" height="8" />
+            <rect fill="var(--cat-outline)" x="23" y="19" width="3" height="10" />
+            <rect fill="#d32f2f" x="23" y="20" width="2" height="8" />
+          </g>
+
+          <!-- THRAGG CAPE (Visible for Thragg skin - rendered behind body) -->
+          <g class="acc-thragg-cape">
+            <!-- Royal Red cape behind body -->
+            <rect fill="var(--cat-outline)" x="5" y="18" width="4" height="11" />
+            <rect fill="#b71c1c" x="6" y="19" width="3" height="9" />
+            <rect fill="var(--cat-outline)" x="23" y="18" width="4" height="11" />
+            <rect fill="#b71c1c" x="23" y="19" width="3" height="9" />
+          </g>
+
+          <!-- BATTLE BEAST GIANT AXE (Visible for Battle Beast skin - rendered behind body) -->
+          <g class="acc-battlebeast-armor">
+            <!-- Spiked Battle Axe head behind left shoulder -->
+            <rect fill="var(--cat-outline)" x="2" y="10" width="6" height="5" />
+            <rect fill="#cfd8dc" x="3" y="11" width="4" height="3" />
+            <rect fill="var(--cat-outline)" x="4" y="9" width="2" height="1" />
+            <rect fill="var(--cat-outline)" x="4" y="15" width="2" height="1" />
+            <!-- Axe shaft/handle -->
+            <rect fill="var(--cat-outline)" x="4" y="15" width="2" height="8" />
+            <rect fill="#8d6e63" x="4" y="16" width="1" height="6" />
+          </g>
+
+          <!-- DEADPOOL SWORDS (Visible for Deadpool skin) -->
+          <g class="acc-deadpool-swords">
+            <!-- Left Sword Hilt (Black handle, silver guard) -->
+            <rect x="5" y="14" width="2" height="4" fill="var(--cat-outline)" />
+            <rect x="6" y="15" width="1" height="2" fill="#cfd8dc" />
+            <!-- Right Sword Hilt -->
+            <rect x="25" y="14" width="2" height="4" fill="var(--cat-outline)" />
+            <rect x="25" y="15" width="1" height="2" fill="#cfd8dc" />
+            <!-- Sword Scabbards/Straps crossing behind body -->
+            <rect x="8" y="18" width="2" height="3" fill="var(--cat-outline)" />
+            <rect x="22" y="18" width="2" height="3" fill="var(--cat-outline)" />
+          </g>
+
+          <!-- VAMP-CAPE (Visible for Vampire skin) -->
+          <g class="acc-vampire-cape">
+            <!-- Cape Outer / Silhouette (Black) -->
+            <rect x="7" y="17" width="2" height="12" fill="var(--cat-outline)" />
+            <rect x="6" y="19" width="2" height="10" fill="var(--cat-outline)" />
+            <rect x="5" y="21" width="2" height="7" fill="var(--cat-outline)" />
+            <rect x="23" y="17" width="2" height="12" fill="var(--cat-outline)" />
+            <rect x="24" y="19" width="2" height="10" fill="var(--cat-outline)" />
+            <rect x="25" y="21" width="2" height="7" fill="var(--cat-outline)" />
+            <rect x="9" y="29" width="14" height="2" fill="var(--cat-outline)" />
+            <!-- Cape Red Lining / Interior -->
+            <rect x="8" y="18" width="1" height="10" fill="#c62828" />
+            <rect x="7" y="20" width="1" height="8" fill="#c62828" />
+            <rect x="6" y="22" width="1" height="5" fill="#c62828" />
+            <rect x="23" y="18" width="1" height="10" fill="#c62828" />
+            <rect x="24" y="20" width="1" height="8" fill="#c62828" />
+            <rect x="25" y="22" width="1" height="5" fill="#c62828" />
+          </g>
+
+          <!-- BASKET BACK (Visible for sleeping-basket) -->
+          <g class="acc-basket-back">
+            <rect class="c-outline" x="5" y="19" width="22" height="7" />
+            <rect x="6" y="20" width="20" height="5" fill="#8d6e63" />
+          </g>
+
+          <!-- TAIL -->
+          <g class="part-tail">
+            <rect class="c-outline" x="23" y="16" width="3" height="11" />
+            <rect class="c-outline" x="21" y="14" width="4" height="3" />
+            <rect class="c-primary" x="24" y="17" width="1" height="9" />
+            <!-- Color spots on tail -->
+            <rect class="c-spot-black" x="24" y="17" width="1" height="3" />
+            <rect class="c-secondary" x="22" y="15" width="2" height="1" />
+          </g>
+
+          <!-- BODY -->
+          <g class="part-body">
+            <!-- Main outline -->
+            <rect class="c-outline" x="9" y="19" width="14" height="11" />
+            <!-- Coat Primary Fill -->
+            <rect class="c-primary" x="10" y="20" width="12" height="9" />
+            <!-- Calico / Lucky Cat spots on body -->
+            <rect class="c-spot-black" x="10" y="20" width="4" height="3" />
+            <rect class="c-spot-orange" x="18" y="22" width="4" height="5" />
+            <!-- Tummy/Muzzle Secondary Patch -->
+            <rect class="c-secondary" x="12" y="21" width="8" height="8" />
+          </g>
+
+          <!-- LEGS -->
+          <g class="part-legs">
+            <!-- Left Leg -->
+            <g class="leg leg-left">
+              <rect class="c-outline" x="10" y="29" width="3" height="2" />
+              <rect class="c-secondary" x="11" y="29" width="2" height="1" />
+            </g>
+            <!-- Right Leg -->
+            <g class="leg leg-right">
+              <rect class="c-outline" x="19" y="29" width="3" height="2" />
+              <rect class="c-secondary" x="19" y="29" width="2" height="1" />
+            </g>
+          </g>
+
+
+          <!-- LUCKY COLLAR BELL (Visible for Japan lucky skin) -->
+          <g class="acc-bell">
+            <rect x="9" y="19" width="14" height="1" fill="#d32f2f" /> <!-- red collar -->
+            <rect x="15" y="19.5" width="2" height="2" fill="#ffd54f" /> <!-- gold bell -->
+            <rect x="15.5" y="20.5" width="1" height="0.5" fill="#5d4037" /> <!-- bell hole -->
+          </g>
+
+          <!-- SONU DRESS (Visible for Sonu skin) -->
+          <g class="acc-sonu-dress">
+            <!-- Pink dress base -->
+            <rect fill="var(--sonu-dress)" x="10" y="23" width="12" height="6" />
+            <!-- White apron -->
+            <rect fill="#ffffff" x="13" y="24" width="6" height="5" />
+            <!-- Apron straps -->
+            <rect fill="#ffffff" x="12" y="23" width="1" height="2" />
+            <rect fill="#ffffff" x="19" y="23" width="1" height="2" />
+            <!-- Collar Ribbon -->
+            <rect fill="var(--sonu-bow)" x="12" y="20" width="8" height="1" />
+            <rect fill="var(--sonu-bow)" x="15" y="21" width="2" height="1" />
+          </g>
+
+          <!-- SONU TAIL BOW (Visible for Sonu skin) -->
+          <g class="acc-sonu-tail-bow">
+            <rect class="c-outline" x="21" y="16" width="5" height="3" />
+            <rect fill="var(--sonu-bow)" x="22" y="16" width="1" height="3" />
+            <rect fill="var(--sonu-bow)" x="24" y="16" width="1" height="3" />
+            <rect fill="#ffd54f" x="23" y="17" width="1" height="1" />
+          </g>
+
+          <!-- BATCAT SUIT (Visible for Batcat skin) -->
+          <g class="acc-batcat-suit">
+            <!-- Yellow utility belt -->
+            <rect fill="#ffd54f" x="10" y="26" width="12" height="1" />
+            <rect fill="var(--cat-outline)" x="15" y="26" width="2" height="1" /> <!-- Buckle -->
+            <!-- Bat Logo on Chest -->
+            <rect fill="var(--cat-outline)" x="14" y="22" width="4" height="1" />
+            <rect fill="var(--cat-outline)" x="13" y="21" width="1" height="1" />
+            <rect fill="var(--cat-outline)" x="18" y="21" width="1" height="1" />
+            <rect fill="var(--cat-outline)" x="15" y="23" width="2" height="1" />
+          </g>
+
+          <!-- SPIDERCAT SUIT (Visible for Spidercat skin) -->
+          <g class="acc-spidercat-suit">
+            <!-- Blue side panels -->
+            <rect fill="#1976d2" x="10" y="20" width="2" height="9" />
+            <rect fill="#1976d2" x="20" y="20" width="2" height="9" />
+            <!-- Red center chest (solidify primary Spidey red) -->
+            <rect fill="#d32f2f" x="12" y="20" width="8" height="9" />
+            <!-- Black Spider Logo -->
+            <rect fill="var(--cat-outline)" x="15" y="22" width="2" height="2" />
+            <!-- Spider legs -->
+            <rect fill="var(--cat-outline)" x="14" y="21" width="1" height="1" />
+            <rect fill="var(--cat-outline)" x="17" y="21" width="1" height="1" />
+            <rect fill="var(--cat-outline)" x="14" y="24" width="1" height="1" />
+            <rect fill="var(--cat-outline)" x="17" y="24" width="1" height="1" />
+            <rect fill="var(--cat-outline)" x="13" y="22" width="1" height="1" />
+            <rect fill="var(--cat-outline)" x="18" y="22" width="1" height="1" />
+          </g>
+
+          <!-- BATWOMAN SUIT (Visible for Batwoman skin) -->
+          <g class="acc-batwoman-suit">
+            <!-- Red utility belt -->
+            <rect fill="#d32f2f" x="10" y="26" width="12" height="1" />
+            <rect fill="var(--cat-outline)" x="15" y="26" width="2" height="1" /> <!-- Buckle -->
+            <!-- Red Bat Logo on Chest -->
+            <rect fill="#d32f2f" x="14" y="22" width="4" height="1" />
+            <rect fill="#d32f2f" x="13" y="21" width="1" height="1" />
+            <rect fill="#d32f2f" x="18" y="21" width="1" height="1" />
+            <rect fill="#d32f2f" x="15" y="23" width="2" height="1" />
+            <!-- Red boots on paws -->
+            <rect fill="#d32f2f" x="11" y="29" width="2" height="1" />
+            <rect fill="#d32f2f" x="19" y="29" width="2" height="1" />
+            <!-- Red tail tip highlight -->
+            <rect fill="#d32f2f" x="24" y="17" width="1" height="3" />
+          </g>
+
+          <!-- BANANA PEEL SUIT (Visible for Banana skin) -->
+          <g class="acc-banana-peel">
+            <!-- Outline for the peels -->
+            <rect x="8" y="23" width="16" height="7" fill="var(--cat-outline)" />
+            <!-- Left peel flap outline -->
+            <rect x="6" y="21" width="3" height="5" fill="var(--cat-outline)" />
+            <rect x="5" y="22" width="2" height="3" fill="var(--cat-outline)" />
+            <!-- Right peel flap outline -->
+            <rect x="23" y="21" width="3" height="5" fill="var(--cat-outline)" />
+            <rect x="25" y="22" width="2" height="3" fill="var(--cat-outline)" />
+
+            <!-- Yellow Peel Fill -->
+            <rect x="9" y="24" width="14" height="5" fill="#ffd54f" />
+            <!-- Left flap yellow fill -->
+            <rect x="7" y="22" width="2" height="3" fill="#ffd54f" />
+            <rect x="6" y="23" width="1" height="1" fill="#ffd54f" />
+            <!-- Right flap yellow fill -->
+            <rect x="23" y="22" width="2" height="3" fill="#ffd54f" />
+            <rect x="25" y="23" width="1" height="1" fill="#ffd54f" />
+
+            <!-- Banana stem tip at bottom of banana -->
+            <rect x="15" y="29" width="2" height="1" fill="#3e2723" />
+          </g>
+
+          <!-- OPTIMUS PRIME CHEST ARMOR (Visible for Optimus skin) -->
+          <g class="acc-optimus-chest">
+            <!-- Red Chest Armor base outline -->
+            <rect x="9" y="20" width="14" height="9" fill="var(--cat-outline)" />
+            <!-- Red Fill -->
+            <rect x="10" y="21" width="12" height="8" fill="#e53935" />
+
+            <!-- Windshield Windows (Blue/Cyan) -->
+            <rect x="11" y="21" width="4" height="3" fill="var(--cat-outline)" />
+            <rect x="17" y="21" width="4" height="3" fill="var(--cat-outline)" />
+            <rect x="12" y="22" width="2" height="1" fill="#80deea" />
+            <rect x="18" y="22" width="2" height="1" fill="#80deea" />
+
+            <!-- Silver Grille -->
+            <rect x="13" y="25" width="6" height="3" fill="var(--cat-outline)" />
+            <rect x="14" y="25" width="4" height="1" fill="#cfd8dc" />
+            <rect x="14" y="27" width="4" height="1" fill="#cfd8dc" />
+
+            <!-- Waist belt -->
+            <rect x="10" y="28" width="12" height="1" fill="#90a4ae" />
+          </g>
+
+          <!-- GIORNO GIOVANNA PINK SUIT (Visible for Giorno skin) -->
+          <g class="acc-giorno-suit">
+            <!-- Suit base -->
+            <rect x="10" y="20" width="12" height="9" fill="#e91e63" />
+
+            <!-- Collar line -->
+            <rect x="9" y="20" width="14" height="1" fill="#ffd54f" />
+
+            <!-- Heart cutout outline -->
+            <rect x="13" y="21" width="6" height="4" fill="var(--cat-outline)" />
+            <rect x="15" y="21" width="2" height="1" fill="#e91e63" /> <!-- fuchsia notch -->
+            <!-- Heart cutout fill -->
+            <rect x="14" y="22" width="4" height="2" fill="var(--cat-secondary)" />
+            <rect x="15" y="24" width="2" height="1" fill="var(--cat-secondary)" />
+            <rect x="14" y="21" width="1" height="1" fill="var(--cat-secondary)" />
+            <rect x="17" y="21" width="1" height="1" fill="var(--cat-secondary)" />
+
+            <!-- Gold Lapels -->
+            <rect x="12" y="21" width="1" height="4" fill="#ffd54f" />
+            <rect x="19" y="21" width="1" height="4" fill="#ffd54f" />
+
+            <!-- Ladybug Brooches (Red ladybugs with black outlines/dots) -->
+            <!-- Left ladybug -->
+            <rect x="10" y="22" width="2" height="2" fill="var(--cat-outline)" />
+            <rect x="11" y="22" width="1" height="1" fill="#c62828" />
+            <!-- Right ladybug -->
+            <rect x="20" y="22" width="2" height="2" fill="var(--cat-outline)" />
+            <rect x="20" y="22" width="1" height="1" fill="#c62828" />
+          </g>
+
+          <!-- DEADPOOL SUIT (Visible for Deadpool skin) -->
+          <g class="acc-deadpool-suit">
+            <!-- Black side panels on body -->
+            <rect x="10" y="20" width="2" height="7" fill="#212121" />
+            <rect x="20" y="20" width="2" height="7" fill="#212121" />
+            <!-- Red chest fill -->
+            <rect x="12" y="20" width="8" height="7" fill="#c62828" />
+
+            <!-- Black Utility Belt -->
+            <rect x="10" y="27" width="12" height="1" fill="#212121" />
+            <!-- Deadpool Buckle -->
+            <rect x="14" y="26" width="4" height="3" fill="var(--cat-outline)" />
+            <rect x="15" y="27" width="2" height="1" fill="#c62828" />
+            <rect x="15" y="27" width="1" height="1" fill="#212121" />
+          </g>
+
+          <!-- HULK SHORTS (Visible for Hulk skin) -->
+          <g class="acc-hulk-shorts">
+            <!-- Waist line -->
+            <rect fill="var(--cat-outline)" x="10" y="24" width="12" height="1" />
+            <!-- Purple shorts body -->
+            <rect fill="#7b1fa2" x="10" y="25" width="12" height="3" />
+            <!-- Jagged/torn edges at the bottom -->
+            <rect fill="#7b1fa2" x="10" y="28" width="2" height="1" />
+            <rect fill="#7b1fa2" x="13" y="28" width="3" height="1" />
+            <rect fill="#7b1fa2" x="17" y="28" width="2" height="1" />
+            <rect fill="#7b1fa2" x="20" y="28" width="2" height="1" />
+          </g>
+
+          <!-- CAPTAIN AMERICA SUIT (Visible for Captain America skin) -->
+          <g class="acc-captain-suit">
+            <!-- Blue chest plate covering white belly -->
+            <rect fill="#1565c0" x="12" y="21" width="8" height="4" />
+            <!-- White Star on chest -->
+            <rect fill="#ffffff" x="15" y="21" width="2" height="1" />
+            <rect fill="#ffffff" x="14" y="22" width="4" height="1" />
+            <rect fill="#ffffff" x="15" y="23" width="2" height="1" />
+            <!-- Red and White Stripes on belly (y=25 to 28) -->
+            <rect fill="#c62828" x="12" y="25" width="1" height="4" />
+            <rect fill="#ffffff" x="13" y="25" width="1" height="4" />
+            <rect fill="#c62828" x="14" y="25" width="1" height="4" />
+            <rect fill="#ffffff" x="15" y="25" width="1" height="4" />
+            <rect fill="#c62828" x="16" y="25" width="1" height="4" />
+            <rect fill="#ffffff" x="17" y="25" width="1" height="4" />
+            <rect fill="#c62828" x="18" y="25" width="1" height="4" />
+            <rect fill="#ffffff" x="19" y="25" width="1" height="4" />
+            <!-- Red boots/cuffs -->
+            <rect fill="#c62828" x="11" y="29" width="2" height="1" />
+            <rect fill="#c62828" x="19" y="29" width="2" height="1" />
+          </g>
+
+          <!-- BLACK PANTHER SUIT (Visible for Black Panther skin) -->
+          <g class="acc-panther-suit">
+            <!-- Silver Claw Necklace -->
+            <rect fill="#cfd8dc" x="11" y="20" width="1" height="1" />
+            <rect fill="#cfd8dc" x="20" y="20" width="1" height="1" />
+            <rect fill="#cfd8dc" x="12" y="21" width="1" height="1" />
+            <rect fill="#cfd8dc" x="19" y="21" width="1" height="1" />
+            <rect fill="#cfd8dc" x="13" y="22" width="1" height="1" />
+            <rect fill="#cfd8dc" x="18" y="22" width="1" height="1" />
+            <rect fill="#cfd8dc" x="15" y="23" width="2" height="1" />
+            <!-- Silver wrist cuffs on paws -->
+            <rect fill="#cfd8dc" x="11" y="29" width="2" height="1" />
+            <rect fill="#cfd8dc" x="19" y="29" width="2" height="1" />
+          </g>
+
+          <!-- IRON MAN CHEST (Visible for Iron Man skin) -->
+          <g class="acc-ironman-chest">
+            <!-- Gold shoulder armor plates -->
+            <rect fill="#ffd54f" x="10" y="21" width="2" height="2" />
+            <rect fill="#ffd54f" x="20" y="21" width="2" height="2" />
+            <!-- Arc Reactor (Glowing Cyan/White) -->
+            <rect fill="#00e5ff" x="14" y="22" width="4" height="2" />
+            <rect fill="#ffffff" x="15" y="22" width="2" height="2" />
+            <!-- Gold waist band / armor -->
+            <rect fill="#ffd54f" x="10" y="26" width="12" height="1" />
+            <!-- Gold boots on paws -->
+            <rect fill="#ffd54f" x="11" y="29" width="2" height="1" />
+            <rect fill="#ffd54f" x="19" y="29" width="2" height="1" />
+          </g>
+
+          <!-- THOR ARMOR SUIT (Visible for Thor skin) -->
+          <g class="acc-thor-suit">
+            <!-- Dark grey chest base -->
+            <rect fill="#37474f" x="12" y="21" width="8" height="8" />
+            <!-- Red Belt -->
+            <rect fill="#d32f2f" x="12" y="27" width="8" height="1" />
+            <!-- Gold Belt Buckle -->
+            <rect fill="#ffd54f" x="15" y="27" width="2" height="1" />
+            <!-- 6 Silver Armor Discs -->
+            <rect fill="#cfd8dc" x="13" y="22" width="2" height="1" />
+            <rect fill="#cfd8dc" x="17" y="22" width="2" height="1" />
+            <rect fill="#cfd8dc" x="13" y="24" width="2" height="1" />
+            <rect fill="#cfd8dc" x="17" y="24" width="2" height="1" />
+            <rect fill="#cfd8dc" x="13" y="26" width="2" height="1" />
+            <rect fill="#cfd8dc" x="17" y="26" width="2" height="1" />
+          </g>
+
+          <!-- INVINCIBLE SUIT (Visible for Invincible skin) -->
+          <g class="acc-invincible-suit">
+            <!-- Blue chest suit base covering belly -->
+            <rect fill="#1976d2" x="12" y="21" width="8" height="8" />
+            <!-- Yellow shoulder details -->
+            <rect fill="#ffd54f" x="10" y="21" width="2" height="2" />
+            <rect fill="#ffd54f" x="20" y="21" width="2" height="2" />
+            <!-- Yellow belly shield/design -->
+            <rect fill="#ffd54f" x="13" y="23" width="6" height="5" />
+            <!-- Black central circle / line logo -->
+            <rect fill="var(--cat-outline)" x="14" y="24" width="4" height="3" />
+            <rect fill="#ffd54f" x="15" y="25" width="2" height="1" />
+            <!-- Yellow boots/paws -->
+            <rect fill="#ffd54f" x="11" y="29" width="2" height="1" />
+            <rect fill="#ffd54f" x="19" y="29" width="2" height="1" />
+          </g>
+
+          <!-- OMNI-MAN SUIT (Visible for Omni-Man skin) -->
+          <g class="acc-omniman-suit">
+            <!-- Red shoulder lines -->
+            <rect fill="#d32f2f" x="10" y="21" width="2" height="2" />
+            <rect fill="#d32f2f" x="20" y="21" width="2" height="2" />
+            <!-- Red chest plate and emblem logo -->
+            <rect fill="#d32f2f" x="13" y="21" width="6" height="4" />
+            <rect fill="#e0e0e0" x="15" y="22" width="2" height="2" />
+            <!-- Red belt -->
+            <rect fill="#d32f2f" x="10" y="26" width="12" height="1" />
+            <!-- Red boots on paws -->
+            <rect fill="#d32f2f" x="11" y="29" width="2" height="1" />
+            <rect fill="#d32f2f" x="19" y="29" width="2" height="1" />
+          </g>
+
+          <!-- THANOS ARMOR (Visible for Thanos skin) -->
+          <g class="acc-thanos-armor">
+            <!-- Gold shoulder guards -->
+            <rect fill="#ffd54f" x="10" y="21" width="2" height="2" />
+            <rect fill="#ffd54f" x="20" y="21" width="2" height="2" />
+            <!-- Blue and Gold chest plate -->
+            <rect fill="#1565c0" x="12" y="21" width="8" height="6" />
+            <rect fill="#ffd54f" x="13" y="21" width="1" height="5" />
+            <rect fill="#ffd54f" x="18" y="21" width="1" height="5" />
+            <rect fill="#ffd54f" x="15" y="21" width="2" height="5" />
+            <!-- Gold waist belt -->
+            <rect fill="#ffd54f" x="10" y="27" width="12" height="1" />
+            <!-- Gold boots on paws -->
+            <rect fill="#ffd54f" x="11" y="29" width="2" height="1" />
+            <rect fill="#ffd54f" x="19" y="29" width="2" height="1" />
+          </g>
+
+          <!-- THANOS INFINITY GAUNTLET (Visible for Thanos skin) -->
+          <g class="acc-thanos-gauntlet">
+            <!-- Gold Gauntlet on left paw -->
+            <rect fill="var(--cat-outline)" x="9" y="27" width="5" height="4" />
+            <rect fill="#ffd54f" x="10" y="28" width="3" height="3" />
+            <!-- Infinity Stones -->
+            <rect fill="#2196f3" x="10" y="28" width="1" height="1" />
+            <rect fill="#9c27b0" x="11" y="28" width="1" height="1" />
+            <rect fill="#4caf50" x="12" y="28" width="1" height="1" />
+            <rect fill="#f44336" x="10" y="29" width="1" height="1" />
+            <rect fill="#ffeb3b" x="11" y="29" width="1" height="1" />
+            <rect fill="#ff9800" x="12" y="29" width="1" height="1" />
+          </g>
+
+          <!-- GOJO SATORU JUJUTSU SUIT (Visible for Gojo skin) -->
+          <g class="acc-gojo-suit">
+            <!-- Dark blue/black suit base covering body -->
+            <rect fill="#1c1b29" x="10" y="20" width="12" height="9" />
+            <!-- High Collar (covering neck, y=19..20) -->
+            <rect fill="#111116" x="11" y="19" width="10" height="2" />
+            <rect fill="var(--cat-outline)" x="11" y="18" width="10" height="1" />
+            <!-- Gold Swirl Button on collar -->
+            <rect fill="#ffd54f" x="12" y="20" width="1" height="1" />
+            <!-- Tail cover to mask skin-colored base tail with dark Jujutsu uniform color -->
+            <rect fill="#1c1b29" x="24" y="17" width="1" height="9" />
+            <!-- Cursed Energy Aura particles (floating cyan/purple) -->
+            <rect fill="#b388ff" x="8" y="22" width="1" height="1" opacity="0.6" />
+            <rect fill="#00e5ff" x="23" y="24" width="1" height="1" opacity="0.6" />
+            <rect fill="#b388ff" x="22" y="21" width="1" height="1" opacity="0.4" />
+            <rect fill="#00e5ff" x="9" y="26" width="1" height="1" opacity="0.5" />
+          </g>
+
+          <!-- THRAGG SUIT (Visible for Thragg skin) -->
+          <g class="acc-thragg-suit">
+            <!-- Crimson Red suit base -->
+            <rect fill="#c62828" x="10" y="21" width="12" height="8" />
+            <!-- Gold Sash/Emblem on chest -->
+            <rect fill="#ffd54f" x="13" y="21" width="6" height="4" />
+            <rect fill="#c62828" x="14" y="22" width="4" height="2" />
+            <!-- Gold belt -->
+            <rect fill="#ffd54f" x="10" y="26" width="12" height="1" />
+            <!-- White/Grey boots -->
+            <rect fill="#cfd8dc" x="11" y="29" width="2" height="1" />
+            <rect fill="#cfd8dc" x="19" y="29" width="2" height="1" />
+            <!-- White fur trim on shoulders -->
+            <rect fill="#ffffff" x="10" y="20" width="3" height="2" />
+            <rect fill="#ffffff" x="19" y="20" width="3" height="2" />
+          </g>
+
+          <!-- BATTLE BEAST ARMOR (Visible for Battle Beast skin) -->
+          <g class="acc-battlebeast-armor">
+            <!-- Dark grey chest plate armor -->
+            <rect fill="#37474f" x="10" y="21" width="12" height="8" />
+            <!-- Gold cross straps -->
+            <rect fill="#ffd54f" x="11" y="21" width="2" height="5" />
+            <rect fill="#ffd54f" x="19" y="21" width="2" height="5" />
+            <rect fill="#ffd54f" x="13" y="25" width="6" height="1" />
+            <!-- Gold loincloth/belt piece -->
+            <rect fill="#ffd54f" x="15" y="26" width="2" height="3" />
+            <!-- Red sash details -->
+            <rect fill="#c62828" x="11" y="26" width="4" height="1" />
+            <rect fill="#c62828" x="17" y="26" width="4" height="1" />
+            <!-- Spiked wrist cuffs -->
+            <rect fill="#cfd8dc" x="10" y="28" width="3" height="1" />
+            <rect fill="#cfd8dc" x="19" y="28" width="3" height="1" />
+          </g>
+
+          <!-- BASKET FRONT (Visible for sleeping-basket) -->
+          <g class="acc-basket-front">
+            <rect class="c-outline" x="4" y="24" width="24" height="8" />
+            <rect x="5" y="25" width="22" height="6" fill="#8d6e63" />
+            <rect x="7" y="26" width="2" height="1" fill="#5d4037" />
+            <rect x="11" y="26" width="2" height="1" fill="#5d4037" />
+            <rect x="15" y="26" width="2" height="1" fill="#5d4037" />
+            <rect x="19" y="26" width="2" height="1" fill="#5d4037" />
+            <rect x="23" y="26" width="2" height="1" fill="#5d4037" />
+            <rect x="9" y="28" width="2" height="1" fill="#5d4037" />
+            <rect x="13" y="28" width="2" height="1" fill="#5d4037" />
+            <rect x="17" y="28" width="2" height="1" fill="#5d4037" />
+            <rect x="21" y="28" width="2" height="1" fill="#5d4037" />
+            <!-- Blanket Fold -->
+            <rect class="c-outline" x="8" y="22" width="8" height="6" />
+            <rect x="9" y="23" width="6" height="5" fill="#80deea" />
+            <rect x="10" y="24" width="4" height="3" fill="#4dd0e1" />
+          </g>
+        </g>
+
+        <!-- HEAD -->
+        <g class="part-head">
+          <!-- Head Outline -->
+          <rect class="c-outline" x="7" y="9" width="18" height="11" />
+          <!-- Head Fill -->
+          <rect class="c-primary" x="8" y="10" width="16" height="9" />
+          <!-- Head Spots -->
+          <rect class="c-spot-orange" x="8" y="10" width="4" height="3" />
+          <rect class="c-spot-black" x="20" y="10" width="4" height="3" />
+          
+          <!-- Ears -->
+          <!-- Left Ear -->
+          <g class="ear-left">
+            <rect class="c-outline" x="7" y="6" width="4" height="3" />
+            <rect class="c-primary" x="8" y="7" width="2" height="2" />
+            <rect class="c-pink" x="9" y="8" width="1" height="1" />
+          </g>
+          <!-- Right Ear -->
+          <g class="ear-right">
+            <rect class="c-outline" x="21" y="6" width="4" height="3" />
+            <rect class="c-primary" x="22" y="7" width="2" height="2" />
+            <rect class="c-pink" x="22" y="8" width="1" height="1" />
+          </g>
+          
+          <!-- Cheeks / Blush -->
+          <rect class="c-pink" x="8" y="15" width="2" height="1" />
+          <rect class="c-pink" x="22" y="15" width="2" height="1" />
+          
+          <!-- Eyes System -->
+          <!-- 1. Normal Eyes -->
+          <g class="eyes eye-normal">
+            <!-- Left Eye Outline -->
+            <rect class="c-outline" x="11" y="12" width="2" height="3" />
+            <g class="pupil-left" style="transition: transform 0.08s ease;">
+              <rect class="c-eye" x="11" y="13" width="1" height="2" />
+              <rect x="12" y="13" width="1" height="1" fill="#ffffff" />
+            </g>
+            
+            <!-- Right Eye Outline -->
+            <rect class="c-outline" x="19" y="12" width="2" height="3" />
+            <g class="pupil-right" style="transition: transform 0.08s ease;">
+              <rect class="c-eye" x="19" y="13" width="1" height="2" />
+              <rect x="20" y="13" width="1" height="1" fill="#ffffff" />
+            </g>
+          </g>
+
+          <!-- 2. Blinking Eyes -->
+          <g class="eyes eye-blinking">
+            <rect class="c-outline" x="11" y="14" width="2" height="1" />
+            <rect class="c-outline" x="19" y="14" width="2" height="1" />
+          </g>
+
+          <!-- 3. Sleeping Eyes -->
+          <g class="eyes eye-sleeping">
+            <rect class="c-outline" x="11" y="14" width="2" height="1" />
+            <rect class="c-outline" x="19" y="14" width="2" height="1" />
+            <rect class="c-outline" x="10" y="13" width="1" height="1" />
+            <rect class="c-outline" x="21" y="13" width="1" height="1" />
+          </g>
+
+          <!-- 4. Dizzy / Error Eyes -->
+          <g class="eyes eye-dizzy">
+            <!-- Left X -->
+            <rect class="c-outline" x="11" y="13" width="1" height="1" />
+            <rect class="c-outline" x="13" y="13" width="1" height="1" />
+            <rect class="c-outline" x="12" y="14" width="1" height="1" />
+            <rect class="c-outline" x="11" y="15" width="1" height="1" />
+            <rect class="c-outline" x="13" y="15" width="1" height="1" />
+            <!-- Right X -->
+            <rect class="c-outline" x="18" y="13" width="1" height="1" />
+            <rect class="c-outline" x="20" y="13" width="1" height="1" />
+            <rect class="c-outline" x="19" y="14" width="1" height="1" />
+            <rect class="c-outline" x="18" y="15" width="1" height="1" />
+            <rect class="c-outline" x="20" y="15" width="1" height="1" />
+          </g>
+
+          <!-- Nose & Mouth -->
+          <rect class="c-pink" x="15" y="15" width="2" height="1" /> <!-- Nose -->
+          <!-- Classic W mouth outline -->
+          <rect class="c-outline" x="14" y="16" width="4" height="1" />
+          <rect class="c-outline" x="14" y="17" width="1" height="1" />
+          <rect class="c-outline" x="16" y="17" width="1" height="1" />
+          <rect class="c-outline" x="17" y="17" width="1" height="1" />
+          <rect class="c-secondary" x="15" y="16" width="2" height="1" />
+
+          <!-- SONU BOW (Red/pink bow on left ear) -->
+          <g class="acc-sonu-bow">
+            <!-- Outlines -->
+            <rect class="c-outline" x="6" y="6" width="8" height="4" />
+            <rect class="c-outline" x="7" y="5" width="2" height="6" />
+            <rect class="c-outline" x="11" y="5" width="2" height="6" />
+            <!-- Fills -->
+            <rect fill="var(--sonu-bow)" x="7" y="6" width="2" height="4" />
+            <rect fill="var(--sonu-bow)" x="11" y="6" width="2" height="4" />
+            <rect fill="#ffd54f" x="9" y="7" width="2" height="2" />
+            <!-- Inner Outline Details -->
+            <rect class="c-outline" x="9" y="6" width="2" height="1" />
+            <rect class="c-outline" x="9" y="9" width="2" height="1" />
+          </g>
+
+          <!-- SONU WHISKERS -->
+          <g class="acc-sonu-whiskers">
+            <!-- Left Whiskers -->
+            <rect class="c-outline" x="4" y="13" width="3" height="1" />
+            <rect class="c-outline" x="3" y="15" width="4" height="1" />
+            <!-- Right Whiskers -->
+            <rect class="c-outline" x="25" y="13" width="3" height="1" />
+            <rect class="c-outline" x="25" y="15" width="4" height="1" />
+          </g>
+
+          <!-- BATCAT COWL (Visible for Batcat skin) -->
+          <g class="acc-batcat-cowl">
+            <!-- Cowl forehead & eye cover -->
+            <rect fill="var(--batcat-cowl)" x="8" y="10" width="16" height="6" />
+            <!-- Cowl nose bridge point -->
+            <rect fill="var(--batcat-cowl)" x="15" y="16" width="2" height="1" />
+            <!-- White glowing eyes (drawn on mask) -->
+            <rect fill="#ffffff" x="11" y="13" width="2" height="2" />
+            <rect fill="#ffffff" x="19" y="13" width="2" height="2" />
+            <!-- Bat ears points/horns (on top of existing ears) -->
+            <rect fill="var(--batcat-cowl)" x="8" y="7" width="2" height="3" />
+            <rect fill="var(--batcat-cowl)" x="22" y="7" width="2" height="3" />
+          </g>
+
+          <!-- SPIDERCAT MASK (Visible for Spidercat skin) -->
+          <g class="acc-spidercat-mask">
+            <!-- Web lines on face (using dark outline color with opacity) -->
+            <rect fill="var(--cat-outline)" x="15" y="10" width="2" height="8" opacity="0.3" />
+            <rect fill="var(--cat-outline)" x="8" y="13" width="16" height="1" opacity="0.3" />
+            <rect fill="var(--cat-outline)" x="8" y="16" width="16" height="1" opacity="0.3" />
+            <!-- Left Spidey Eye -->
+            <rect class="c-outline" x="9" y="11" width="5" height="5" />
+            <rect fill="#ffffff" x="10" y="12" width="3" height="3" />
+            <!-- Right Spidey Eye -->
+            <rect class="c-outline" x="18" y="11" width="5" height="5" />
+            <rect fill="#ffffff" x="19" y="12" width="3" height="3" />
+          </g>
+
+          <!-- BATWOMAN COWL (Visible for Batwoman skin) -->
+          <g class="acc-batwoman-cowl">
+            <!-- Cowl forehead & eye cover -->
+            <rect fill="var(--cat-primary)" x="8" y="10" width="16" height="6" />
+            <!-- Cowl nose bridge point -->
+            <rect fill="var(--cat-primary)" x="15" y="16" width="2" height="1" />
+            <!-- White glowing eyes (drawn on mask) -->
+            <rect fill="#ffffff" x="11" y="13" width="2" height="2" />
+            <rect fill="#ffffff" x="19" y="13" width="2" height="2" />
+            <!-- Bat ears points/horns (on top of existing ears) -->
+            <rect fill="var(--cat-primary)" x="8" y="7" width="2" height="3" />
+            <rect fill="var(--cat-primary)" x="22" y="7" width="2" height="3" />
+          </g>
+
+          <!-- BATWOMAN HAIR (Visible for Batwoman skin - long red ponytail) -->
+          <g class="acc-batwoman-hair">
+            <!-- Left hanging ponytail -->
+            <rect class="c-outline" x="5" y="9" width="3" height="9" />
+            <rect fill="#d32f2f" x="6" y="10" width="1" height="7" />
+          </g>
+
+          <!-- VAMP-FANGS (Visible for Vampire skin) -->
+          <g class="acc-vampire-fangs">
+            <!-- White fang tips -->
+            <rect x="14" y="17" width="1" height="1" fill="#ffffff" />
+            <rect x="17" y="17" width="1" height="1" fill="#ffffff" />
+          </g>
+
+          <!-- BANANA CAP (Visible for Banana skin) -->
+          <g class="acc-banana-cap">
+            <!-- Outline -->
+            <rect x="14" y="3" width="4" height="7" fill="var(--cat-outline)" />
+            <rect x="12" y="6" width="8" height="4" fill="var(--cat-outline)" />
+            <!-- Yellow Fill -->
+            <rect x="13" y="6" width="6" height="3" fill="#ffd54f" />
+            <rect x="14" y="5" width="4" height="2" fill="#ffd54f" />
+            <!-- Brown Stem at very top -->
+            <rect x="15" y="4" width="2" height="2" fill="#3e2723" />
+            <!-- Little green highlight -->
+            <rect x="15" y="6" width="2" height="1" fill="#8bc34a" />
+          </g>
+
+          <!-- OPTIMUS PRIME HELMET (Visible for Optimus skin) -->
+          <g class="acc-optimus-helm">
+            <!-- Helmet structure base (Blue) -->
+            <rect x="7" y="9" width="18" height="11" fill="#1565c0" />
+            <!-- Helmet outline -->
+            <rect x="7" y="9" width="18" height="1" fill="var(--cat-outline)" />
+            <rect x="6" y="9" width="1" height="11" fill="var(--cat-outline)" />
+            <rect x="25" y="9" width="1" height="11" fill="var(--cat-outline)" />
+
+            <!-- Forehead Crest (Center fin) -->
+            <rect x="15" y="6" width="2" height="4" fill="var(--cat-outline)" />
+            <rect x="15" y="7" width="2" height="3" fill="#cfd8dc" /> <!-- Silver center crest -->
+            <rect x="15" y="6" width="2" height="1" fill="#1565c0" /> <!-- Blue tip -->
+
+            <!-- Side antennae/fins (covering ears) -->
+            <!-- Left antenna -->
+            <rect x="6" y="5" width="2" height="5" fill="var(--cat-outline)" />
+            <rect x="7" y="6" width="1" height="4" fill="#cfd8dc" />
+            <!-- Right antenna -->
+            <rect x="24" y="5" width="2" height="5" fill="var(--cat-outline)" />
+            <rect x="24" y="6" width="1" height="4" fill="#cfd8dc" />
+
+            <!-- Silver Faceplate (lower face, covering nose/mouth) -->
+            <rect x="11" y="15" width="10" height="4" fill="var(--cat-outline)" />
+            <rect x="12" y="16" width="8" height="3" fill="#cfd8dc" />
+            <!-- Faceplate detail lines -->
+            <rect x="15" y="16" width="2" height="3" fill="#90a4ae" />
+
+            <!-- Glowing Blue Eyes -->
+            <rect x="10" y="12" width="4" height="2" fill="var(--cat-outline)" />
+            <rect x="18" y="12" width="4" height="2" fill="var(--cat-outline)" />
+            <rect x="11" y="12" width="2" height="1" fill="#00e5ff" />
+            <rect x="19" y="12" width="2" height="1" fill="#00e5ff" />
+          </g>
+
+          <!-- GIORNO GIOVANNA Forehead Hair Curls (Visible for Giorno skin) -->
+          <g class="acc-giorno-hair">
+            <!-- Blonde Hair Base on sides and top -->
+            <!-- Top hair outline -->
+            <rect x="7" y="8" width="18" height="2" fill="var(--cat-outline)" />
+            <!-- Top hair fill -->
+            <rect x="8" y="9" width="16" height="1" fill="#ffd54f" />
+
+            <!-- Three hair curls (donuts) on forehead -->
+            <!-- Curl 1 (Left) -->
+            <rect x="11" y="10" width="3" height="3" fill="var(--cat-outline)" />
+            <rect x="12" y="11" width="1" height="1" fill="#ffd54f" />
+            <!-- Curl 2 (Center) -->
+            <rect x="15" y="10" width="3" height="3" fill="var(--cat-outline)" />
+            <rect x="16" y="11" width="1" height="1" fill="#ffd54f" />
+            <!-- Curl 3 (Right) -->
+            <rect x="19" y="10" width="3" height="3" fill="var(--cat-outline)" />
+            <rect x="20" y="11" width="1" height="1" fill="#ffd54f" />
+
+            <!-- Golden fills for the rest of curls (donut borders) -->
+            <rect x="12" y="10" width="1" height="1" fill="#ffd54f" />
+            <rect x="11" y="11" width="1" height="1" fill="#ffd54f" />
+            <rect x="13" y="11" width="1" height="1" fill="#ffd54f" />
+            <rect x="12" y="12" width="1" height="1" fill="#ffd54f" />
+
+            <rect x="16" y="10" width="1" height="1" fill="#ffd54f" />
+            <rect x="15" y="11" width="1" height="1" fill="#ffd54f" />
+            <rect x="17" y="11" width="1" height="1" fill="#ffd54f" />
+            <rect x="16" y="12" width="1" height="1" fill="#ffd54f" />
+
+            <rect x="20" y="10" width="1" height="1" fill="#ffd54f" />
+            <rect x="19" y="11" width="1" height="1" fill="#ffd54f" />
+            <rect x="21" y="11" width="1" height="1" fill="#ffd54f" />
+            <rect x="20" y="12" width="1" height="1" fill="#ffd54f" />
+          </g>
+
+          <!-- DEADPOOL MASK (Visible for Deadpool skin) -->
+          <g class="acc-deadpool-mask">
+            <!-- Red mask base over head -->
+            <rect x="8" y="10" width="16" height="9" fill="#c62828" />
+
+            <!-- Black Eye Patches -->
+            <rect x="10" y="11" width="4" height="5" fill="#212121" />
+            <rect x="18" y="11" width="4" height="5" fill="#212121" />
+
+            <!-- White Glowing Eyes -->
+            <rect x="11" y="13" width="2" height="1" fill="#ffffff" />
+            <rect x="19" y="13" width="2" height="1" fill="#ffffff" />
+          </g>
+
+          <!-- HULK HAIR (Visible for Hulk skin) -->
+          <g class="acc-hulk-hair">
+            <!-- Hair base (black/very dark grey) -->
+            <rect fill="#121212" x="8" y="9" width="16" height="2" />
+            <!-- Spiky tufts on top (y=8) -->
+            <rect fill="#121212" x="9" y="8" width="2" height="1" />
+            <rect fill="#121212" x="12" y="8" width="2" height="1" />
+            <rect fill="#121212" x="15" y="8" width="3" height="1" />
+            <rect fill="#121212" x="19" y="8" width="2" height="1" />
+            <rect fill="#121212" x="22" y="8" width="1" height="1" />
+            <!-- Messy bangs hanging down onto forehead (y=11) -->
+            <rect fill="#121212" x="9" y="11" width="1" height="1" />
+            <rect fill="#121212" x="14" y="11" width="1" height="1" />
+            <rect fill="#121212" x="17" y="11" width="1" height="1" />
+            <rect fill="#121212" x="22" y="11" width="1" height="1" />
+          </g>
+
+          <!-- CAPTAIN AMERICA HELMET (Visible for Captain America skin) -->
+          <g class="acc-captain-helm">
+            <!-- Helmet covering ears (blue) -->
+            <rect fill="#1565c0" x="8" y="7" width="2" height="2" />
+            <rect fill="#1565c0" x="22" y="7" width="2" height="2" />
+            <!-- Helmet base on face -->
+            <rect fill="#1565c0" x="8" y="10" width="16" height="5" />
+            <!-- White "A" on forehead -->
+            <rect fill="#ffffff" x="15" y="10" width="2" height="1" />
+            <rect fill="#ffffff" x="14" y="11" width="4" height="1" />
+            <rect fill="#ffffff" x="14" y="12" width="1" height="1" />
+            <rect fill="#ffffff" x="17" y="12" width="1" height="1" />
+            <!-- White wings on sides -->
+            <rect fill="#ffffff" x="9" y="11" width="2" height="1" />
+            <rect fill="#ffffff" x="8" y="12" width="2" height="1" />
+            <rect fill="#ffffff" x="21" y="11" width="2" height="1" />
+            <rect fill="#ffffff" x="22" y="12" width="2" height="1" />
+            <!-- Glowing White Eyes on mask -->
+            <rect fill="#ffffff" x="11" y="13" width="2" height="1" />
+            <rect fill="#ffffff" x="19" y="13" width="2" height="1" />
+          </g>
+
+          <!-- BLACK PANTHER MASK (Visible for Black Panther skin) -->
+          <g class="acc-panther-mask">
+            <!-- Silver ear details -->
+            <rect fill="#cfd8dc" x="9" y="7" width="1" height="2" />
+            <rect fill="#cfd8dc" x="22" y="7" width="1" height="2" />
+            <!-- Silver forehead tribal markings -->
+            <rect fill="#cfd8dc" x="15" y="10" width="2" height="2" />
+            <rect fill="#cfd8dc" x="14" y="12" width="1" height="1" />
+            <rect fill="#cfd8dc" x="17" y="12" width="1" height="1" />
+            <!-- Silver cheek markings -->
+            <rect fill="#cfd8dc" x="9" y="15" width="2" height="1" />
+            <rect fill="#cfd8dc" x="21" y="15" width="2" height="1" />
+            <!-- Glowing Purple/White Eyes -->
+            <rect fill="#7b1fa2" x="10" y="13" width="4" height="1" />
+            <rect fill="#7b1fa2" x="18" y="13" width="4" height="1" />
+            <rect fill="#ffffff" x="11" y="13" width="2" height="1" />
+            <rect fill="#ffffff" x="19" y="13" width="2" height="1" />
+          </g>
+
+          <!-- IRON MAN HELMET (Visible for Iron Man skin) -->
+          <g class="acc-ironman-helm">
+            <!-- Gold Faceplate -->
+            <rect fill="#ffd54f" x="11" y="11" width="10" height="1" />
+            <rect fill="#ffd54f" x="10" y="12" width="12" height="5" />
+            <rect fill="#ffd54f" x="11" y="17" width="10" height="1" />
+            <!-- Glowing Blue Eyes -->
+            <rect fill="var(--cat-outline)" x="10" y="13" width="4" height="1" />
+            <rect fill="var(--cat-outline)" x="18" y="13" width="4" height="1" />
+            <rect fill="#00e5ff" x="11" y="13" width="2" height="1" />
+            <rect fill="#00e5ff" x="19" y="13" width="2" height="1" />
+            <rect fill="#ffffff" x="12" y="13" width="1" height="1" />
+            <rect fill="#ffffff" x="20" y="13" width="1" height="1" />
+            <!-- Mouth slit -->
+            <rect fill="var(--cat-outline)" x="13" y="16" width="6" height="1" />
+          </g>
+
+          <!-- THOR WINGED HELMET & GOLDEN HAIR (Visible for Thor skin) -->
+          <g class="acc-thor-helm">
+            <!-- Long Golden Hair on sides (with outlines) -->
+            <rect fill="var(--cat-outline)" x="6" y="10" width="2" height="9" />
+            <rect fill="#ffd54f" x="7" y="10" width="1" height="8" />
+            <rect fill="var(--cat-outline)" x="24" y="10" width="2" height="9" />
+            <rect fill="#ffd54f" x="24" y="10" width="1" height="8" />
+            <!-- Silver Helmet Cap on forehead -->
+            <rect fill="var(--cat-outline)" x="9" y="9" width="14" height="3" />
+            <rect fill="#cfd8dc" x="10" y="10" width="12" height="1" />
+            <rect fill="#cfd8dc" x="11" y="11" width="10" height="1" />
+            <!-- Silver Wings on Ears -->
+            <!-- Left Wing -->
+            <rect fill="var(--cat-outline)" x="6" y="5" width="3" height="5" />
+            <rect fill="#cfd8dc" x="7" y="6" width="2" height="3" />
+            <rect fill="#ffffff" x="7" y="5" width="1" height="3" />
+            <!-- Right Wing -->
+            <rect fill="var(--cat-outline)" x="23" y="5" width="3" height="5" />
+            <rect fill="#cfd8dc" x="23" y="6" width="2" height="3" />
+            <rect fill="#ffffff" x="24" y="5" width="1" height="3" />
+          </g>
+
+          <!-- INVINCIBLE MASK & HAIR (Visible for Invincible skin) -->
+          <g class="acc-invincible-mask">
+            <!-- Yellow Mask base on face -->
+            <rect fill="#ffd54f" x="8" y="10" width="16" height="5" />
+            <!-- Large Goggles (Black frames, white lenses) -->
+            <!-- Left Goggle -->
+            <rect fill="var(--cat-outline)" x="9" y="11" width="5" height="4" />
+            <rect fill="#ffffff" x="10" y="12" width="3" height="2" />
+            <!-- Right Goggle -->
+            <rect fill="var(--cat-outline)" x="18" y="11" width="5" height="4" />
+            <rect fill="#ffffff" x="19" y="12" width="3" height="2" />
+            <!-- Black hair sticking out top of mask -->
+            <rect fill="#121212" x="10" y="8" width="12" height="2" />
+            <rect fill="#121212" x="11" y="7" width="2" height="1" />
+            <rect fill="#121212" x="15" y="7" width="3" height="1" />
+            <rect fill="#121212" x="19" y="7" width="1" height="1" />
+          </g>
+
+          <!-- OMNI-MAN HAIR & MUSTACHE (Visible for Omni-Man skin) -->
+          <g class="acc-omniman-hair">
+            <!-- Black Hair with Grey Temples -->
+            <rect fill="var(--cat-outline)" x="8" y="8" width="16" height="3" />
+            <!-- Grey temples -->
+            <rect fill="#cfd8dc" x="8" y="9" width="2" height="2" />
+            <rect fill="#cfd8dc" x="22" y="9" width="2" height="2" />
+            <!-- Black hair fill -->
+            <rect fill="#121212" x="10" y="9" width="12" height="2" />
+            <!-- Omni-Man's Thick Black Mustache -->
+            <rect fill="#121212" x="11" y="15" width="10" height="2" />
+            <!-- Mustache outline/shadow -->
+            <rect fill="var(--cat-outline)" x="10" y="16" width="12" height="1" />
+          </g>
+
+          <!-- THANOS HELMET (Visible for Thanos skin) -->
+          <g class="acc-thanos-helm">
+            <!-- Gold Helmet base covering ears and forehead -->
+            <rect fill="var(--cat-outline)" x="7" y="6" width="18" height="9" />
+            <rect fill="#ffd54f" x="8" y="7" width="2" height="8" />
+            <rect fill="#ffd54f" x="22" y="7" width="2" height="8" />
+            <rect fill="#ffd54f" x="10" y="10" width="12" height="4" />
+            <!-- Purple helmet stripes -->
+            <rect fill="#9575cd" x="15" y="10" width="2" height="3" />
+            <rect fill="#9575cd" x="9" y="8" width="1" height="2" />
+            <rect fill="#9575cd" x="22" y="8" width="1" height="2" />
+            <!-- Gold cheeks guards -->
+            <rect fill="var(--cat-outline)" x="7" y="14" width="4" height="4" />
+            <rect fill="#ffd54f" x="8" y="14" width="2" height="3" />
+            <rect fill="var(--cat-outline)" x="21" y="14" width="4" height="4" />
+            <rect fill="#ffd54f" x="22" y="14" width="2" height="3" />
+            <!-- Glowing Red Eyes -->
+            <rect fill="var(--cat-outline)" x="10" y="13" width="4" height="1" />
+            <rect fill="var(--cat-outline)" x="18" y="13" width="4" height="1" />
+            <rect fill="#ff1744" x="11" y="13" width="2" height="1" />
+            <rect fill="#ff1744" x="19" y="13" width="2" height="1" />
+            <!-- Ribbed chin details on his purple face -->
+            <rect fill="var(--cat-outline)" x="14" y="17" width="1" height="2" />
+            <rect fill="var(--cat-outline)" x="17" y="17" width="1" height="2" />
+          </g>
+
+          <!-- GOJO SATORU HAIR & BLINDFOLD (Visible for Gojo skin) -->
+          <g class="acc-gojo-hair">
+            <!-- White Spiky Hair (with outlines) -->
+            <!-- Hair outline -->
+            <rect fill="var(--cat-outline)" x="8" y="6" width="16" height="6" />
+            <!-- Spikes on top (Hair fill) -->
+            <rect fill="#ffffff" x="9" y="7" width="2" height="4" />
+            <rect fill="#ffffff" x="12" y="7" width="2" height="4" />
+            <rect fill="#ffffff" x="15" y="6" width="2" height="5" />
+            <rect fill="#ffffff" x="18" y="7" width="2" height="4" />
+            <rect fill="#ffffff" x="21" y="7" width="2" height="4" />
+            <!-- Hair base fill -->
+            <rect fill="#ffffff" x="8" y="9" width="16" height="3" />
+            
+            <!-- White Ears Overlay to cover skin-colored ears with white fur -->
+            <rect fill="#ffffff" x="8" y="7" width="2" height="2" />
+            <rect fill="#ffffff" x="22" y="7" width="2" height="2" />
+            <rect fill="#ff8a80" x="9" y="8" width="1" height="1" />
+            <rect fill="#ff8a80" x="22" y="8" width="1" height="1" />
+            
+            <!-- Black Blindfold -->
+            <rect fill="var(--cat-outline)" x="6" y="12" width="2" height="2" /> <!-- Tie-knot behind head -->
+            <rect fill="#111116" x="8" y="12" width="16" height="3" />
+            <rect fill="var(--cat-outline)" x="8" y="11" width="16" height="1" />
+            <rect fill="var(--cat-outline)" x="8" y="15" width="16" height="1" />
+            
+            <!-- Glowing "Six Eyes" light leakage from under blindfold -->
+            <rect fill="#00e5ff" x="10" y="14" width="4" height="1" opacity="0.8" />
+            <rect fill="#00e5ff" x="18" y="14" width="4" height="1" opacity="0.8" />
+            <rect fill="#ffffff" x="11" y="14" width="2" height="1" />
+            <rect fill="#ffffff" x="19" y="14" width="2" height="1" />
+          </g>
+
+          <!-- THRAGG HAIR & MUSTACHE (Visible for Thragg skin) -->
+          <g class="acc-thragg-hair">
+            <!-- Slicked-back black hair -->
+            <rect fill="var(--cat-outline)" x="8" y="7" width="16" height="3" />
+            <rect fill="#121212" x="9" y="8" width="14" height="2" />
+            <rect fill="#121212" x="10" y="7" width="12" height="1" />
+            
+            <!-- Thick black Viltrumite mustache -->
+            <rect fill="#121212" x="11" y="15" width="10" height="2" />
+            <rect fill="var(--cat-outline)" x="10" y="16" width="12" height="1" />
+          </g>
+
+          <!-- BATTLE BEAST LION MANE & FANGS (Visible for Battle Beast skin) -->
+          <g class="acc-battlebeast-mane">
+            <!-- Top Mane -->
+            <rect fill="var(--cat-outline)" x="7" y="6" width="18" height="4" />
+            <rect fill="#cfd8dc" x="8" y="7" width="16" height="3" />
+            <rect fill="#ffffff" x="9" y="8" width="14" height="2" />
+            <!-- Left Side Mane -->
+            <rect fill="var(--cat-outline)" x="5" y="10" width="4" height="8" />
+            <rect fill="#cfd8dc" x="6" y="11" width="3" height="6" />
+            <rect fill="#ffffff" x="7" y="12" width="2" height="4" />
+            <!-- Right Side Mane -->
+            <rect fill="var(--cat-outline)" x="23" y="10" width="4" height="8" />
+            <rect fill="#cfd8dc" x="23" y="11" width="3" height="6" />
+            <rect fill="#ffffff" x="23" y="12" width="2" height="4" />
+            
+            <!-- Wild mane spikes pointing out -->
+            <rect fill="var(--cat-outline)" x="4" y="12" width="1" height="2" />
+            <rect fill="var(--cat-outline)" x="27" y="12" width="1" height="2" />
+            
+            <!-- Battle Beast Sharp Fangs -->
+            <rect fill="#ffffff" x="13" y="17" width="1" height="1" />
+            <rect fill="#ffffff" x="18" y="17" width="1" height="1" />
+          </g>
+        </g>
+
+        <!-- TYPING LAPTOP -->
+        <g class="acc-laptop">
+          <!-- Laptop base -->
+          <rect x="11" y="26" width="10" height="2" fill="#546e7a" />
+          <rect x="11" y="28" width="10" height="1" fill="#263238" />
+          <!-- Screen -->
+          <rect x="13" y="20" width="6" height="6" fill="#78909c" />
+          <rect x="14" y="21" width="4" height="4" fill="#80deea" /> <!-- blue screen glow -->
+          <!-- Keyboard keys -->
+          <rect x="12" y="27" width="1" height="1" fill="#ffb300" />
+          <rect x="14" y="27" width="1" height="1" fill="#ffb300" />
+          <rect x="17" y="27" width="1" height="1" fill="#ffb300" />
+          <rect x="19" y="27" width="1" height="1" fill="#ffb300" />
+        </g>
+
+        <!-- POMODORO HEADBAND -->
+        <g class="acc-headband">
+          <rect x="7" y="10" width="18" height="2" fill="#e53935" /> <!-- red band -->
+          <rect x="15" y="9" width="2" height="3" fill="#ffffff" /> <!-- white center badge -->
+          <rect x="15" y="10" width="2" height="1" fill="#e53935" /> <!-- red details -->
+        </g>
+
+        <!-- SLEEPING ZZZ EFFECT -->
+        <g class="acc-zzz">
+          <!-- Small Z -->
+          <path class="zzz zzz-1" d="M 24 6 H 27 L 24 9 H 27 V 10 H 23 V 9 L 26 6 H 23 V 5 H 27 Z" fill="#90a4ae" />
+          <!-- Big Z -->
+          <path class="zzz zzz-2" d="M 27 0 H 30 L 27 3 H 30 V 4 H 26 V 3 L 29 0 H 26 V -1 H 30 Z" fill="#b0bec5" />
+        </g>
+
+        <!-- STRETCH YOGA MAT -->
+        <g class="acc-mat">
+          <rect x="1" y="30" width="30" height="2" fill="#26a69a" />
+        </g>
+      </svg>
+      
+      <!-- Mini Progress Ring for Pomodoro -->
+      <div id="pomodoro-ring-container" class="hidden">
+        <svg class="ring-svg" viewBox="0 0 36 36">
+          <path class="ring-bg" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="rgba(255,255,255,0.15)" stroke-width="2"/>
+          <path id="pomodoro-progress-path" class="ring-fill" stroke-dasharray="0, 100" d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831" fill="none" stroke="#ff5252" stroke-width="2.5"/>
+        </svg>
+      </div>
+    </div>
+
+    <!-- Naming Modal Overlay -->
+    <div id="name-modal" class="hidden">
+      <div class="name-modal-box">
+        <div class="name-modal-title">🐾 (=^･ω･^=) 🐾</div>
+        <p class="name-modal-prompt">Hello, human! I need a name... What will you call me?</p>
+        <input type="text" id="name-modal-input" placeholder="Catto" maxlength="12">
+        <button id="name-modal-submit">Adopt Me! ❤️</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="renderer.js"></script>
+</body>
+</html>

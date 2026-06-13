@@ -1,0 +1,1210 @@
+/* --- Reset & Base Styles --- */
+html, body {
+  margin: 0;
+  padding: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: transparent !important;
+  user-select: none;
+  font-family: 'Outfit', 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+#cat-app {
+  width: 180px;
+  height: 300px;
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  transform-origin: bottom center;
+  box-sizing: border-box;
+  padding-bottom: 25px; /* Leaves room for the pinned note */
+  
+  /* Default spots match primary body coat to keep other skins solid-colored */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+/* --- Cat Skin Definitions (CSS variables mapping) --- */
+.skin-orange {
+  --cat-primary: #ff9800;
+  --cat-secondary: #fff3e0;
+  --cat-outline: #211c18;
+  --cat-eye: #81c784;
+  --cat-pink: #ff8a80;
+}
+
+.skin-tuxedo {
+  --cat-primary: #2b2b2b;
+  --cat-secondary: #ffffff;
+  --cat-outline: #0c0c0c;
+  --cat-eye: #ffd54f;
+  --cat-pink: #ff8a80;
+}
+
+.skin-black {
+  --cat-primary: #212121;
+  --cat-secondary: #424242;
+  --cat-outline: #000000;
+  --cat-eye: #ff8f00;
+  --cat-pink: #ff8a80;
+}
+
+.skin-calico {
+  --cat-primary: #ffffff;
+  --cat-secondary: #fff3e0;
+  --cat-outline: #1b1612;
+  --cat-eye: #26a69a;
+  --cat-pink: #ff8a80;
+  --spot-black: #2b2b2b;
+  --spot-orange: #ff9800;
+}
+
+.skin-lucky {
+  --cat-primary: #ffffff;
+  --cat-secondary: #fffde7;
+  --cat-outline: #1c1a17;
+  --cat-eye: #ffb74d; /* Golden eyes */
+  --cat-pink: #ff8a80;
+  --spot-black: #2b2b2b;
+  --spot-orange: #ffd54f; /* Golden patches */
+}
+
+.skin-ghost {
+  --cat-primary: rgba(224, 247, 250, 0.65);
+  --cat-secondary: rgba(255, 255, 255, 0.85);
+  --cat-outline: rgba(55, 71, 79, 0.85);
+  --cat-eye: #00e5ff;
+  --cat-pink: rgba(255, 138, 128, 0.6);
+  --ghost-glow: drop-shadow(0 0 4px rgba(0, 229, 255, 0.6));
+}
+
+.skin-robo {
+  --cat-primary: #b0bec5;
+  --cat-secondary: #eceff1;
+  --cat-outline: #263238;
+  --cat-eye: #00e5ff;
+  --cat-pink: #ff1744;
+  --robo-glow: drop-shadow(0 0 2px rgba(0, 229, 255, 0.8));
+}
+
+.skin-neonblack {
+  --cat-primary: #050505;
+  --cat-secondary: #121212;
+  --cat-outline: #000000;
+  --cat-eye: #39ff14; /* Fluorescent neon green */
+  --cat-pink: #ff1744; /* Neon pink ears */
+  --neon-glow: drop-shadow(0 0 5px rgba(57, 255, 20, 0.95));
+}
+
+.skin-sakura {
+  --cat-primary: #ffc0cb;       /* Soft pink */
+  --cat-secondary: #fff5f7;     /* Light cream pink */
+  --cat-outline: #2b181c;       /* Dark berry outline */
+  --cat-eye: #80deea;           /* Pastel cyan eyes */
+  --cat-pink: #ff8a80;          /* Soft ear pink */
+  --spot-black: #e91e63;        /* Dark pink spot */
+  --spot-orange: #ffb2a7;       /* Peach spot */
+}
+
+.skin-sonu {
+  --cat-primary: #ffffff;       /* Pure white coat */
+  --cat-secondary: #fff5f7;     /* Light cream pink */
+  --cat-outline: #3d1b24;       /* Dark berry outline */
+  --cat-eye: #3d1b24;           /* Dark berry eyes (beads) */
+  --cat-pink: #ff8a80;          /* Soft ear pink */
+  --sonu-bow: #ff4081;          /* Bright pink bow */
+  --sonu-dress: #ff80ab;        /* Sweet pink dress */
+}
+
+.skin-batcat {
+  --cat-primary: #2b2e33;       /* Dark graphite charcoal */
+  --cat-secondary: #1d1e21;     /* Matte black secondary */
+  --cat-outline: #0b0c0d;       /* Midnight black outline */
+  --cat-eye: #ffd54f;           /* Yellow details */
+  --cat-pink: #ff8a80;
+  --batcat-cowl: #141618;       /* Matte black mask cowl */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-spidercat {
+  --cat-primary: #d32f2f;       /* Spidey Red */
+  --cat-secondary: #1976d2;     /* Spidey Blue */
+  --cat-outline: #111417;       /* Black outline */
+  --cat-eye: #ffffff;           /* White eyes */
+  --cat-pink: #ff8a80;
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-batwoman {
+  --cat-primary: #141618;       /* Matte black coat */
+  --cat-secondary: #0b0c0d;     /* Pitch black chest */
+  --cat-outline: #000000;       /* Solid outline */
+  --cat-eye: #ffffff;           /* White eyes */
+  --cat-pink: #ff8a80;
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-banana {
+  --cat-primary: #ffd54f;       /* Bright banana yellow */
+  --cat-secondary: #fffde7;     /* Cream yellow belly */
+  --cat-outline: #3e2723;       /* Dark brown banana stem outline */
+  --cat-eye: #5d4037;           /* Brown eyes */
+  --cat-pink: #ffb74d;          /* Light orange/peach ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-vampire {
+  --cat-primary: #e0e0e0;       /* Pale vampire skin/coat */
+  --cat-secondary: #ffcdd2;     /* Pale red muzzle/tummy */
+  --cat-outline: #0f0f15;       /* Midnight black outline */
+  --cat-eye: #ff1744;           /* Glowing red eyes */
+  --cat-pink: #ef9a9a;          /* Blood-pink ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-optimus {
+  --cat-primary: #1565c0;       /* Autobot Blue */
+  --cat-secondary: #b0bec5;     /* Steel Grey belly */
+  --cat-outline: #21272a;       /* Dark outline */
+  --cat-eye: #00e5ff;           /* Glowing cyan eyes */
+  --cat-pink: #e53935;          /* Red ear highlights */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-giorno {
+  --cat-primary: #ffd54f;       /* Golden blonde fur */
+  --cat-secondary: #ffe082;     /* Lighter gold/cream belly */
+  --cat-outline: #260c1a;       /* Jojo dark purple/black outline */
+  --cat-eye: #00b0ff;           /* Turquoise eyes */
+  --cat-pink: #ff8a80;          /* Pink ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-deadpool {
+  --cat-primary: #c62828;       /* Deadpool Red */
+  --cat-secondary: #212121;     /* Deadpool Black */
+  --cat-outline: #0c0a0f;       /* Dark outline */
+  --cat-eye: #ffffff;           /* White eyes */
+  --cat-pink: #d32f2f;          /* Red ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-hulk {
+  --cat-primary: #4caf50;       /* Hulk green fur */
+  --cat-secondary: #81c784;     /* Lighter green belly */
+  --cat-outline: #1b3017;       /* Dark green/black outline */
+  --cat-eye: #a5d6a7;           /* Greenish eyes */
+  --cat-pink: #c8e6c9;          /* Pale green ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-captain {
+  --cat-primary: #1565c0;       /* Cap blue */
+  --cat-secondary: #ffffff;     /* White star/stripes belly */
+  --cat-outline: #0c1a2f;       /* Midnight blue outline */
+  --cat-eye: #ffd54f;           /* Golden/brown eyes */
+  --cat-pink: #ff8a80;          /* Ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-panther {
+  --cat-primary: #1a1a24;       /* Midnight black/purple Panther suit */
+  --cat-secondary: #0a0a0f;     /* Deep black chest */
+  --cat-outline: #020205;       /* Solid black outline */
+  --cat-eye: #ffffff;           /* Glowing purple/white eyes */
+  --cat-pink: #1a1a24;          /* Black ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-ironman {
+  --cat-primary: #b71c1c;       /* Hot rod red */
+  --cat-secondary: #ffd54f;     /* Gold faceplate/details */
+  --cat-outline: #210303;       /* Dark red/black outline */
+  --cat-eye: #00e5ff;           /* Glowing blue eyes */
+  --cat-pink: #b71c1c;          /* Red ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-thor {
+  --cat-primary: #78909c;       /* Silver/Grey coat */
+  --cat-secondary: #ffd54f;     /* Gold hair/details */
+  --cat-outline: #101c24;       /* Dark outline */
+  --cat-eye: #00e5ff;           /* Glowing blue thunder eyes */
+  --cat-pink: #ff8a80;
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-invincible {
+  --cat-primary: #1976d2;       /* Invincible blue */
+  --cat-secondary: #ffd54f;     /* Yellow highlights */
+  --cat-outline: #0a0e14;       /* Dark outline */
+  --cat-eye: #ffffff;           /* Goggles white */
+  --cat-pink: #ff8a80;
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-omniman {
+  --cat-primary: #e0e0e0;       /* White suit */
+  --cat-secondary: #d32f2f;     /* Red boots/cape */
+  --cat-outline: #1b1212;       /* Dark outline */
+  --cat-eye: #37474f;           /* Serious grey eyes */
+  --cat-pink: #ff8a80;
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-thanos {
+  --cat-primary: #9575cd;       /* Purple Titan skin */
+  --cat-secondary: #ffd54f;     /* Gold armor details */
+  --cat-outline: #2a1b40;       /* Dark purple/black outline */
+  --cat-eye: #ff1744;           /* Glowing red eyes */
+  --cat-pink: #7e57c2;          /* Purple ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-gojo {
+  --cat-primary: #ffe5d9;       /* Pale peach skin color */
+  --cat-secondary: #1a1a24;     /* Sleek Jujutsu Tech uniform */
+  --cat-outline: #0a0a0f;       /* Solid dark outline */
+  --cat-eye: #00e5ff;           /* Six Eyes neon cyan */
+  --cat-pink: #ff8a80;
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-thragg {
+  --cat-primary: #ffffff;       /* White hair/fur */
+  --cat-secondary: #c62828;     /* Crimson red Viltrumite uniform */
+  --cat-outline: #150d0f;       /* Viltrumite dark outline */
+  --cat-eye: #37474f;           /* Serious dark grey eyes */
+  --cat-pink: #ff8a80;
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+.skin-battlebeast {
+  --cat-primary: #e0e0e0;       /* White/grey lion fur */
+  --cat-secondary: #37474f;     /* Dark metal armor secondary */
+  --cat-outline: #141419;       /* Black outline */
+  --cat-eye: #ffd54f;           /* Fierce glowing yellow eyes */
+  --cat-pink: #cfd8dc;          /* Grey ears */
+  --spot-black: var(--cat-primary);
+  --spot-orange: var(--cat-primary);
+}
+
+/* Apply skin colors to SVG */
+.c-primary { fill: var(--cat-primary); }
+.c-secondary { fill: var(--cat-secondary); }
+.c-outline { fill: var(--cat-outline); }
+.c-eye { fill: var(--cat-eye); }
+.c-pink { fill: var(--cat-pink); }
+
+/* Apply spots (used by Calico & Lucky skins) */
+.c-spot-black { fill: var(--spot-black); }
+.c-spot-orange { fill: var(--spot-orange); }
+
+/* Collar and Bell visibility */
+.acc-bell {
+  display: none;
+}
+.skin-lucky .acc-bell {
+  display: block !important;
+}
+
+/* Sonu accessories visibility */
+.acc-sonu-bow, .acc-sonu-dress, .acc-sonu-tail-bow, .acc-sonu-whiskers {
+  display: none;
+}
+.skin-sonu .acc-sonu-bow,
+.skin-sonu .acc-sonu-dress,
+.skin-sonu .acc-sonu-tail-bow,
+.skin-sonu .acc-sonu-whiskers {
+  display: block !important;
+}
+
+/* Batcat & Spidercat accessories visibility */
+.acc-batcat-cowl, .acc-batcat-suit, .acc-spidercat-mask, .acc-spidercat-suit {
+  display: none;
+}
+.skin-batcat .acc-batcat-cowl,
+.skin-batcat .acc-batcat-suit {
+  display: block !important;
+}
+.skin-spidercat .acc-spidercat-mask,
+.skin-spidercat .acc-spidercat-suit {
+  display: block !important;
+}
+
+/* Batwoman accessories visibility */
+.acc-batwoman-cowl, .acc-batwoman-suit, .acc-batwoman-hair {
+  display: none;
+}
+.skin-batwoman .acc-batwoman-cowl,
+.skin-batwoman .acc-batwoman-suit,
+.skin-batwoman .acc-batwoman-hair {
+  display: block !important;
+}
+
+/* Banana accessories visibility */
+.acc-banana-peel, .acc-banana-cap {
+  display: none;
+}
+.skin-banana .acc-banana-peel,
+.skin-banana .acc-banana-cap {
+  display: block !important;
+}
+
+/* Vampire accessories visibility */
+.acc-vampire-cape, .acc-vampire-fangs {
+  display: none;
+}
+.skin-vampire .acc-vampire-cape,
+.skin-vampire .acc-vampire-fangs {
+  display: block !important;
+}
+
+/* Optimus accessories visibility */
+.acc-optimus-chest, .acc-optimus-helm {
+  display: none;
+}
+.skin-optimus .acc-optimus-chest,
+.skin-optimus .acc-optimus-helm {
+  display: block !important;
+}
+
+/* Giorno accessories visibility */
+.acc-giorno-suit, .acc-giorno-hair {
+  display: none;
+}
+.skin-giorno .acc-giorno-suit,
+.skin-giorno .acc-giorno-hair {
+  display: block !important;
+}
+
+/* Deadpool accessories visibility */
+.acc-deadpool-swords, .acc-deadpool-suit, .acc-deadpool-mask {
+  display: none;
+}
+.skin-deadpool .acc-deadpool-swords,
+.skin-deadpool .acc-deadpool-suit,
+.skin-deadpool .acc-deadpool-mask {
+  display: block !important;
+}
+
+/* Hulk accessories visibility */
+.acc-hulk-shorts, .acc-hulk-hair {
+  display: none;
+}
+.skin-hulk .acc-hulk-shorts,
+.skin-hulk .acc-hulk-hair {
+  display: block !important;
+}
+
+/* Captain America accessories visibility */
+.acc-captain-shield, .acc-captain-suit, .acc-captain-helm {
+  display: none;
+}
+.skin-captain .acc-captain-shield,
+.skin-captain .acc-captain-suit,
+.skin-captain .acc-captain-helm {
+  display: block !important;
+}
+
+/* Black Panther accessories visibility */
+.acc-panther-suit, .acc-panther-mask {
+  display: none;
+}
+.skin-panther .acc-panther-suit,
+.skin-panther .acc-panther-mask {
+  display: block !important;
+}
+
+/* Iron Man accessories visibility */
+.acc-ironman-chest, .acc-ironman-helm {
+  display: none;
+}
+.skin-ironman .acc-ironman-chest,
+.skin-ironman .acc-ironman-helm {
+  display: block !important;
+}
+
+/* Thor accessories visibility */
+.acc-thor-cape, .acc-thor-suit, .acc-thor-helm {
+  display: none;
+}
+.skin-thor .acc-thor-cape,
+.skin-thor .acc-thor-suit,
+.skin-thor .acc-thor-helm {
+  display: block !important;
+}
+
+/* Invincible accessories visibility */
+.acc-invincible-suit, .acc-invincible-mask {
+  display: none;
+}
+.skin-invincible .acc-invincible-suit,
+.skin-invincible .acc-invincible-mask {
+  display: block !important;
+}
+
+/* Omni-Man accessories visibility */
+.acc-omniman-cape, .acc-omniman-suit, .acc-omniman-hair {
+  display: none;
+}
+.skin-omniman .acc-omniman-cape,
+.skin-omniman .acc-omniman-suit,
+.skin-omniman .acc-omniman-hair {
+  display: block !important;
+}
+
+/* Thanos accessories visibility */
+.acc-thanos-armor, .acc-thanos-helm, .acc-thanos-gauntlet {
+  display: none;
+}
+.skin-thanos .acc-thanos-armor,
+.skin-thanos .acc-thanos-helm,
+.skin-thanos .acc-thanos-gauntlet {
+  display: block !important;
+}
+
+/* Gojo Satoru accessories visibility */
+.acc-gojo-suit, .acc-gojo-hair {
+  display: none;
+}
+.skin-gojo .acc-gojo-suit,
+.skin-gojo .acc-gojo-hair {
+  display: block !important;
+}
+
+/* Thragg accessories visibility */
+.acc-thragg-cape, .acc-thragg-suit, .acc-thragg-hair {
+  display: none;
+}
+.skin-thragg .acc-thragg-cape,
+.skin-thragg .acc-thragg-suit,
+.skin-thragg .acc-thragg-hair {
+  display: block !important;
+}
+
+/* Battle Beast accessories visibility */
+.acc-battlebeast-mane, .acc-battlebeast-armor {
+  display: none;
+}
+.skin-battlebeast .acc-battlebeast-mane,
+.skin-battlebeast .acc-battlebeast-armor {
+  display: block !important;
+}
+
+/* Hide default eyes for cowl/masks/helmets to avoid clashing */
+.skin-batcat .eyes,
+.skin-spidercat .eyes,
+.skin-batwoman .eyes,
+.skin-optimus .eyes,
+.skin-deadpool .eyes,
+.skin-captain .eyes,
+.skin-panther .eyes,
+.skin-ironman .eyes,
+.skin-invincible .eyes,
+.skin-thanos .eyes,
+.skin-gojo .eyes {
+  display: none !important;
+}
+
+/* Ghost, Robo, & Neon Black Glow effects */
+.skin-ghost #cat-svg {
+  filter: var(--ghost-glow);
+}
+.skin-robo #cat-svg {
+  filter: var(--robo-glow);
+}
+.skin-neonblack #cat-svg {
+  filter: var(--neon-glow);
+}
+
+/* Direction Mirroring */
+.dir-left #cat-container {
+  transform: translateX(-50%) scaleX(-1);
+}
+.dir-left #pomodoro-ring-container {
+  transform: translate(-50%, -50%) scaleX(-1); /* Keep countdown ring centered and unmirrored */
+}
+
+/* Dangling Long-Cat Stretch during dragging */
+.state-lifting #cat-container {
+  animation: none !important;
+}
+.dir-left.state-lifting #cat-container {
+  animation: none !important;
+}
+
+/* Happy closed eyes when Catto is being dragged/lifted */
+.state-lifting .eye-sleeping {
+  display: block !important;
+}
+.state-lifting .eyes:not(.eye-sleeping) {
+  display: none !important;
+}
+
+/* Shadow fading when lifted */
+.state-lifting .c-shadow {
+  opacity: 0.15;
+  transform: scale(0.65) translate(0px, 3px);
+  transform-origin: 16px 31px;
+  transition: opacity 0.25s, transform 0.25s;
+}
+
+/* Swinging body styles */
+#swing-body {
+  transform-origin: 16px 19px;
+  transform-box: view-box;
+  transition: transform 0.25s ease;
+}
+
+/* --- SVG Base Layout --- */
+#cat-container {
+  width: 120px;
+  height: 120px;
+  position: absolute;
+  bottom: 22px; /* Positioned above the pinned note */
+  left: 50%;
+  transform: translateX(-50%);
+  cursor: grab;
+  transition: transform 0.2s ease;
+}
+#cat-container:active {
+  cursor: grabbing;
+}
+
+#cat-svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  overflow: visible;
+}
+
+/* Hide accessories by default */
+.acc-laptop, .acc-headband, .acc-zzz, .acc-mat, .acc-basket-back, .acc-basket-front,
+.acc-banana-peel, .acc-banana-cap, .acc-vampire-cape, .acc-vampire-fangs,
+.acc-optimus-chest, .acc-optimus-helm, .acc-giorno-suit, .acc-giorno-hair,
+.acc-deadpool-swords, .acc-deadpool-suit, .acc-deadpool-mask,
+.acc-hulk-shorts, .acc-hulk-hair, .acc-captain-shield, .acc-captain-suit, .acc-captain-helm,
+.acc-panther-suit, .acc-panther-mask, .acc-ironman-chest, .acc-ironman-helm,
+.acc-thor-cape, .acc-thor-suit, .acc-thor-helm, .acc-invincible-suit, .acc-invincible-mask,
+.acc-omniman-cape, .acc-omniman-suit, .acc-omniman-hair, .acc-thanos-armor, .acc-thanos-helm, .acc-thanos-gauntlet,
+.acc-gojo-suit, .acc-gojo-hair, .acc-thragg-cape, .acc-thragg-suit, .acc-thragg-hair, .acc-battlebeast-mane, .acc-battlebeast-armor {
+  display: none;
+}
+
+/* Hide eyes by default, select in states */
+.eyes {
+  display: none;
+}
+
+/* --- STATE STYLING & ANIMATIONS --- */
+
+/* --- 1. IDLE STATE --- */
+.state-idle .eye-normal {
+  display: block;
+  animation: blink 4s infinite steps(1);
+}
+
+.state-idle .part-head,
+.state-idle .part-body {
+  animation: breathe 1.6s infinite steps(2);
+}
+.state-idle .part-tail {
+  animation: tail-wag 2.4s infinite ease-in-out;
+}
+
+/* --- 2. WALKING STATE --- */
+.state-walking .eye-normal {
+  display: block;
+}
+.state-walking .part-head,
+.state-walking .part-body {
+  animation: bob 0.3s infinite steps(2);
+}
+.state-walking .leg-left {
+  animation: walk-leg-1 0.3s infinite steps(1);
+}
+.state-walking .leg-right {
+  animation: walk-leg-2 0.3s infinite steps(1);
+}
+.state-walking .part-tail {
+  animation: tail-sway 0.3s infinite ease-in-out;
+}
+
+/* --- 3. TYPING STATE --- */
+.state-typing .eye-normal {
+  display: block;
+}
+.state-typing .acc-laptop {
+  display: block;
+}
+.state-typing .part-head,
+.state-typing .part-body {
+  animation: breathe 0.8s infinite steps(2);
+}
+/* Move legs up to type on keys */
+.state-typing .leg-left {
+  transform: translate(2px, -3px);
+  animation: type-paw-1 0.15s infinite steps(1);
+}
+.state-typing .leg-right {
+  transform: translate(-1px, -3px);
+  animation: type-paw-2 0.15s infinite steps(1);
+}
+
+/* --- 4. SLEEPING STATE --- */
+.state-sleeping .eye-sleeping {
+  display: block;
+}
+.state-sleeping .acc-zzz {
+  display: block;
+}
+.state-sleeping .part-head,
+.state-sleeping .part-body {
+  animation: breathe-sleep 3s infinite steps(2);
+}
+.state-sleeping .part-tail {
+  transform: rotate(15deg);
+  transform-origin: 24px 26px;
+}
+.state-sleeping .leg-left,
+.state-sleeping .leg-right {
+  transform: translateY(-1px);
+}
+
+/* --- 5. STRETCHING STATE --- */
+.state-stretching .eye-blinking {
+  display: block;
+}
+.state-stretching .acc-mat {
+  display: block;
+}
+.state-stretching #cat-container {
+  animation: stretch-body 3s infinite ease-in-out;
+}
+
+/* --- 6. FOCUSING STATE (Pomodoro) --- */
+.state-focusing .eye-normal {
+  display: block;
+}
+.state-focusing .acc-headband {
+  display: block;
+}
+.state-focusing .part-head,
+.state-focusing .part-body {
+  animation: breathe 1.2s infinite steps(2);
+}
+
+/* --- 7. ALERT / MEOWING STATE --- */
+.state-alert .eye-dizzy {
+  display: block;
+}
+.state-alert #cat-container {
+  animation: shake-alert 0.15s infinite linear;
+}
+
+/* --- 8. PATTING STATE --- */
+.state-patting .eye-sleeping {
+  display: block; /* Happy closed eyes */
+}
+.state-patting .part-head,
+.state-patting .part-body {
+  animation: breathe 0.6s infinite steps(2); /* Fast happy breathing */
+}
+.state-patting .part-tail {
+  animation: tail-wag 0.8s infinite ease-in-out; /* Excited tail wagging */
+}
+
+/* --- 9. ROLLING STATE (Belly Rub) --- */
+.state-rolling .eye-sleeping {
+  display: block;
+}
+.state-rolling #cat-container {
+  animation: front-roll 1.2s ease-in-out;
+  transform-origin: center center;
+}
+.dir-left.state-rolling #cat-container {
+  animation: front-roll-left 1.2s ease-in-out;
+  transform-origin: center center;
+}
+
+/* --- 10. SLEEPING BASKET STATE --- */
+.state-sleeping-basket .eye-sleeping {
+  display: block !important;
+}
+.state-sleeping-basket .acc-zzz {
+  display: block !important;
+}
+.state-sleeping-basket .part-head,
+.state-sleeping-basket .part-body {
+  animation: breathe-sleep 3s infinite steps(2);
+}
+.state-sleeping-basket .leg-left,
+.state-sleeping-basket .leg-right {
+  display: none !important;
+}
+.state-sleeping-basket .part-tail,
+.state-sleeping-basket .acc-sonu-tail-bow {
+  display: none !important;
+}
+.state-sleeping-basket .acc-basket-back,
+.state-sleeping-basket .acc-basket-front {
+  display: block !important;
+}
+
+/* --- 11. PLAYING YARN BALL STATE --- */
+.state-playing-yarn .eye-sleeping {
+  display: block !important;
+}
+.state-playing-yarn .part-head,
+.state-playing-yarn .part-body {
+  animation: breathe 0.6s infinite steps(2);
+}
+.state-playing-yarn .part-tail {
+  animation: tail-wag 0.8s infinite ease-in-out;
+}
+.state-playing-yarn .leg-left {
+  transform: translate(2px, -3px);
+  animation: type-paw-1 0.1s infinite steps(1);
+}
+.state-playing-yarn .leg-right {
+  transform: translate(-1px, -3px);
+  animation: type-paw-2 0.1s infinite steps(1);
+}
+
+/* Floating Heart Animation for Patting */
+.floating-heart {
+  position: absolute;
+  pointer-events: none;
+  font-size: 16px;
+  z-index: 120;
+  animation: float-heart 1s forwards cubic-bezier(0.18, 0.89, 0.32, 1.28);
+  opacity: 0;
+}
+
+@keyframes float-heart {
+  0% {
+    transform: translateY(0) scale(0.5) rotate(0deg);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(-40px) scale(1.3) rotate(15deg);
+    opacity: 0;
+  }
+}
+
+/* --- CSS KEYFRAMES --- */
+
+/* Breathing */
+@keyframes breathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(1px); }
+}
+
+@keyframes breathe-sleep {
+  0%, 100% { transform: translateY(0) scaleY(1); transform-origin: center bottom; }
+  50% { transform: translateY(1px) scaleY(0.95); transform-origin: center bottom; }
+}
+
+/* Blinking */
+@keyframes blink {
+  0%, 90%, 100% { transform: scaleY(1); }
+  95% { transform: scaleY(0); }
+}
+
+/* Tail Wagging */
+@keyframes tail-wag {
+  0%, 100% { transform: rotate(0deg); transform-origin: 24px 26px; }
+  50% { transform: rotate(12deg); transform-origin: 24px 26px; }
+}
+
+/* Bobbing (Walk) */
+@keyframes bob {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(2px); }
+}
+
+/* Walking Legs */
+@keyframes walk-leg-1 {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2px); }
+}
+@keyframes walk-leg-2 {
+  0%, 100% { transform: translateY(-2px); }
+  50% { transform: translateY(0); }
+}
+
+/* Tail Sway (Walk) */
+@keyframes tail-sway {
+  0%, 100% { transform: rotate(-5deg); transform-origin: 24px 26px; }
+  50% { transform: rotate(15deg); transform-origin: 24px 26px; }
+}
+
+/* Laptop Typing Paws */
+@keyframes type-paw-1 {
+  0%, 100% { transform: translate(1px, -3px); }
+  50% { transform: translate(1px, -4px); }
+}
+@keyframes type-paw-2 {
+  0%, 100% { transform: translate(-1px, -4px); }
+  50% { transform: translate(-1px, -3px); }
+}
+
+/* Zzz Floating */
+.zzz-1 {
+  animation: zzz-float-1 3s infinite linear;
+}
+.zzz-2 {
+  animation: zzz-float-2 3s infinite linear;
+  animation-delay: 1.5s;
+}
+@keyframes zzz-float-1 {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(6px, -15px) scale(1.1); opacity: 0; }
+}
+@keyframes zzz-float-2 {
+  0% { transform: translate(0, 0) scale(0.6); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translate(8px, -18px) scale(1.2); opacity: 0; }
+}
+
+/* Stretching arch */
+@keyframes stretch-body {
+  0%, 100% { transform: scaleX(1) scaleY(1); transform-origin: bottom center; }
+  50% { transform: scaleX(1.1) scaleY(0.8) skewX(-8deg); transform-origin: bottom center; }
+}
+
+/* Shaking Alert */
+@keyframes shake-alert {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-1px, 1px); }
+  50% { transform: translate(1px, -1px); }
+  75% { transform: translate(-1px, -1px); }
+  100% { transform: translate(1px, 1px); }
+}
+
+/* 3D Front Roll (Belly Rub) */
+@keyframes front-roll {
+  0% {
+    transform: translateX(-50%) scaleY(1) perspective(400px) rotateX(0deg);
+  }
+  15% {
+    transform: translateX(-50%) scaleY(0.75) translateY(0) perspective(400px) rotateX(0deg); /* squash before jump */
+  }
+  30% {
+    transform: translateX(-50%) scaleY(1.15) translateY(-15px) perspective(400px) rotateX(90deg); /* stretch & start flip */
+  }
+  50% {
+    transform: translateX(-50%) scaleY(1) translateY(-35px) perspective(400px) rotateX(180deg); /* max height, upside down */
+  }
+  70% {
+    transform: translateX(-50%) scaleY(1.15) translateY(-15px) perspective(400px) rotateX(270deg); /* descending */
+  }
+  85% {
+    transform: translateX(-50%) scaleY(0.75) translateY(0) perspective(400px) rotateX(360deg); /* squash on landing */
+  }
+  100% {
+    transform: translateX(-50%) scaleY(1) perspective(400px) rotateX(360deg); /* recover */
+  }
+}
+
+@keyframes front-roll-left {
+  0% {
+    transform: translateX(-50%) scaleX(-1) scaleY(1) perspective(400px) rotateX(0deg);
+  }
+  15% {
+    transform: translateX(-50%) scaleX(-1) scaleY(0.75) translateY(0) perspective(400px) rotateX(0deg);
+  }
+  30% {
+    transform: translateX(-50%) scaleX(-1) scaleY(1.15) translateY(-15px) perspective(400px) rotateX(90deg);
+  }
+  50% {
+    transform: translateX(-50%) scaleX(-1) scaleY(1) translateY(-35px) perspective(400px) rotateX(180deg);
+  }
+  70% {
+    transform: translateX(-50%) scaleX(-1) scaleY(1.15) translateY(-15px) perspective(400px) rotateX(270deg);
+  }
+  85% {
+    transform: translateX(-50%) scaleX(-1) scaleY(0.75) translateY(0) perspective(400px) rotateX(360deg);
+  }
+  100% {
+    transform: translateX(-50%) scaleX(-1) scaleY(1) perspective(400px) rotateX(360deg);
+  }
+}
+
+
+/* --- SPEECH BUBBLE (Glassmorphism) --- */
+#speech-bubble {
+  position: absolute;
+  bottom: 172px; /* Floats above the cat's name tag */
+  left: 50%;
+  transform: translateX(-50%);
+  width: 150px;
+  background: #1e1e28; /* Solid dark background to prevent transparent glitches */
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 12px;
+  padding: 8px 12px;
+  color: #eceff1;
+  font-size: 11px;
+  line-height: 1.4;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+#speech-bubble::after {
+  content: '';
+  position: absolute;
+  bottom: -6px;
+  left: 50%;
+  transform: translateX(-50%) rotate(45deg);
+  width: 10px;
+  height: 10px;
+  background: #1e1e28; /* Matches bubble background */
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.bubble-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-weight: 700;
+  color: #ffb74d;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+#bubble-close-btn {
+  background: none;
+  border: none;
+  color: #90a4ae;
+  cursor: pointer;
+  padding: 0;
+  font-size: 12px;
+  line-height: 1;
+}
+#bubble-close-btn:hover {
+  color: #eceff1;
+}
+
+#bubble-text {
+  word-wrap: break-word;
+}
+
+#bubble-action-container {
+  margin-top: 4px;
+}
+
+#bubble-action-btn {
+  width: 100%;
+  background: linear-gradient(135deg, #ff7043, #f4511e);
+  border: none;
+  border-radius: 4px;
+  color: white;
+  padding: 3px 6px;
+  font-size: 9px;
+  font-weight: 600;
+  cursor: pointer;
+}
+#bubble-action-btn:hover {
+  background: linear-gradient(135deg, #ff8a65, #ff5722);
+}
+
+/* --- CHARACTERS NAME TAG --- */
+#name-tag {
+  position: absolute;
+  bottom: 110px; /* Sits above Catto's head */
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: 'Fredoka', cursive, sans-serif;
+  font-size: 8px;
+  font-weight: 600;
+  color: #ffd54f; /* Cozy gold bell / collar accent color */
+  background: #130c1e; /* Solid cozy background to prevent transparent glitches */
+  border: 1px solid rgba(255, 213, 79, 0.3); /* Subtle golden border */
+  border-radius: 8px;
+  padding: 1px 5px;
+  letter-spacing: 0.5px;
+  pointer-events: none;
+  z-index: 85;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  gap: 3px;
+  white-space: nowrap;
+}
+
+/* Counter-mirror name tag when cat is facing left */
+.dir-left #name-tag {
+  transform: translateX(-50%) scaleX(-1);
+}
+
+/* --- PINNED MESSAGE STICKY NOTE --- */
+#pinned-note {
+  position: absolute;
+  bottom: 4px; /* Resting safely inside window boundaries */
+  left: 50%;
+  transform: translateX(-50%); /* Center horizontally inside window bounds */
+  width: 150px;
+  background: rgba(255, 224, 130, 0.95); /* Cozy yellow post-it */
+  border-radius: 6px;
+  padding: 4px 8px;
+  color: #3e2723;
+  font-size: 9px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  z-index: 90;
+  border-left: 3px solid #ffb300;
+}
+
+#pinned-note-text {
+  flex-grow: 1;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* --- POMODORO COUNTDOWN PROGRESS RING --- */
+#pomodoro-ring-container {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: 130px;
+  height: 130px;
+  pointer-events: none;
+  z-index: -1;
+}
+
+.ring-svg {
+  width: 100%;
+  height: 100%;
+  transform: rotate(-90deg); /* Start countdown from top */
+}
+
+.ring-fill {
+  transition: stroke-dasharray 0.35s;
+  transform-origin: 50% 50%;
+}
+
+/* --- HELPER CLASSES --- */
+.hidden {
+  display: none !important;
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* --- NAMING MODAL OVERLAY --- */
+#name-modal {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(12, 8, 19, 0.95); /* Darker solid backdrop to prevent transparent glitches */
+  z-index: 200;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  padding: 10px;
+}
+
+.name-modal-box {
+  width: 100%;
+  background: rgba(30, 20, 45, 0.9);
+  border: 1px solid rgba(255, 183, 77, 0.25);
+  border-radius: 12px;
+  padding: 12px 10px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+
+.name-modal-title {
+  font-family: 'Fredoka', 'Outfit', cursive, sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  color: #ffb74d; /* Warm orange */
+  letter-spacing: 0.5px;
+}
+
+.name-modal-prompt {
+  font-size: 9.5px;
+  color: #eceff1;
+  line-height: 1.45;
+  margin: 0;
+  font-family: 'Outfit', sans-serif;
+}
+
+#name-modal-input {
+  width: 100%;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 6px;
+  color: #ffffff;
+  padding: 5px 8px;
+  font-family: 'Fredoka', 'Outfit', sans-serif;
+  font-size: 11px;
+  outline: none;
+  text-align: center;
+  box-sizing: border-box;
+}
+
+#name-modal-input:focus {
+  border-color: #ffb74d;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+#name-modal-submit {
+  width: 100%;
+  background: linear-gradient(135deg, #ffb74d, #ff9100);
+  border: none;
+  border-radius: 6px;
+  color: #130c1e;
+  padding: 6px 12px;
+  font-family: 'Fredoka', 'Outfit', sans-serif;
+  font-size: 11px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+#name-modal-submit:hover {
+  filter: brightness(1.1);
+  transform: scale(1.02);
+}
